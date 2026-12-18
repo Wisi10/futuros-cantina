@@ -244,7 +244,7 @@ export default function MarkEventConsumedModal({
                       <button
                         key={p.id}
                         onClick={() => addExtra(p)}
-                        className="w-full text-left px-2 py-1.5 hover:bg-white rounded text-sm flex items-center justify-between"
+                        className="w-full text-left px-2 py-1.5 hover:bg-white rounded-lg text-sm flex items-center justify-between"
                       >
                         <span className="text-stone-700">{p.name}</span>
                         <span className="text-[11px] text-stone-400">stock {p.stock_quantity ?? "—"}</span>

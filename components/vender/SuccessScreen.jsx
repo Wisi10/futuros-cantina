@@ -153,7 +153,7 @@ export default function SuccessScreen({ sale, saleRecord, rate, todayStats, onNe
         </h2>
         {sale.saleNumber != null && (
           <p className="text-[11px] uppercase tracking-wider text-stone-500 font-bold mb-1">
-            Venta <span className="font-mono text-brand text-sm">#{sale.saleNumber}</span>
+            Venta <span className="tabular-nums text-brand text-sm">#{sale.saleNumber}</span>
           </p>
         )}
         <p className="text-sm text-stone-400 mb-5">
@@ -211,7 +211,7 @@ export default function SuccessScreen({ sale, saleRecord, rate, todayStats, onNe
             {sale.reference && (
               <div className="flex justify-between">
                 <span className="text-sm text-stone-500">Referencia</span>
-                <span className="text-sm font-medium font-mono text-stone-700">{sale.reference}</span>
+                <span className="text-sm font-medium tabular-nums text-stone-700">{sale.reference}</span>
               </div>
             )}
           </div>

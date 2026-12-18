@@ -89,7 +89,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
 
   return (
     <div className="h-full overflow-auto p-4 md:p-6">
-      <h1 className="font-bold text-brand text-lg flex items-center gap-2 mb-4">
+      <h1 className="font-display font-semibold text-brand text-xl flex items-center gap-2 mb-4">
         <Shield size={20} /> Administracion
       </h1>
 
@@ -123,7 +123,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
           ) : profiles.length === 0 ? (
             <p className="text-sm text-stone-400 text-center py-8">Sin usuarios registrados.</p>
           ) : (
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-stone-50 text-stone-500 text-xs uppercase tracking-wider">
@@ -167,7 +167,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
                                   key={role}
                                   onClick={() => setCantinaRole(p.id, role)}
                                   disabled={isSaving || active}
-                                  className={`px-2 py-1 text-[11px] font-medium rounded transition-colors capitalize ${colors[role]}`}
+                                  className={`px-2 py-1 text-[11px] font-medium rounded-lg transition-colors capitalize ${colors[role]}`}
                                 >
                                   {role}
                                 </button>
@@ -199,7 +199,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
       {tab === "sistema" && (
         <div className="space-y-3">
           {/* Killswitch ventas */}
-          <div className="bg-white rounded-xl border border-stone-200 p-4">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4">
             <div className="flex items-start justify-between gap-3 mb-3">
               <div>
                 <h3 className="text-sm font-bold text-stone-800 flex items-center gap-2">
@@ -235,7 +235,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
           </div>
 
           {/* Topes cortesia */}
-          <div className="bg-white rounded-xl border border-stone-200 p-4">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4">
             <h3 className="text-sm font-bold text-stone-800 flex items-center gap-2 mb-1">
               <Gift size={14} /> Topes de cortesia por usuario
             </h3>
@@ -270,7 +270,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
             Cambia tu vista para previsualizar la app como otro rol. Util para verificar que staff no ve info financiera. Al salir / refrescar / cerrar sesion, vuelves a admin.
           </div>
 
-          <div className="bg-white rounded-xl border border-stone-200 p-4 space-y-3">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4 space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-stone-500">Estado actual</p>
             <div className="flex items-center gap-2 text-sm">
               <span className="text-stone-500">Logueado como:</span>
@@ -287,7 +287,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
             )}
           </div>
 
-          <div className="bg-white rounded-xl border border-stone-200 p-4 space-y-3">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4 space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-stone-500">Previsualizar como</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               <button
@@ -328,7 +328,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
             Previsualiza cómo se ve el sistema en distintos tamaños de pantalla. El iframe carga la app real con tu sesión activa — interactúa con el POS adentro como si fuera ese dispositivo. Útil para verificar layouts antes de probar en el dispositivo físico.
           </div>
 
-          <div className="bg-white rounded-xl border border-stone-200 p-4">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4">
             <div className="flex flex-wrap items-center gap-2">
               {DEVICE_PRESETS.map((d) => {
                 const Icon = d.icon;
@@ -391,7 +391,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
             Sugerencias de capabilities que solo tu (owner) deberias tener — extiende el sistema cuando lo necesites.
           </div>
 
-          <div className="bg-white rounded-xl border border-stone-200 p-4">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4">
             <p className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Solo owner (no admin staff)</p>
             <ul className="space-y-2 text-sm text-stone-700">
               <li className="flex gap-2"><span className="text-brand">•</span> <span><b>Asignar PIN admin a otros:</b> solo tu deberias poder ascender a alguien a admin. Hoy cualquier admin puede.</span></li>
@@ -409,7 +409,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
             </ul>
           </div>
 
-          <div className="bg-white rounded-xl border border-stone-200 p-4">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4">
             <p className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Granularidad sugerida (3 niveles)</p>
             <div className="space-y-3 text-sm">
               <div>
@@ -451,7 +451,7 @@ export default function AdminView({ user, onImpersonate, impersonatedRole }) {
                 onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ""))}
                 maxLength={4}
                 autoFocus
-                className="w-full border border-stone-300 rounded-lg px-3 py-2 text-lg font-mono tracking-widest text-center focus:border-brand focus:outline-none"
+                className="w-full border border-stone-300 rounded-lg px-3 py-2 text-lg tabular-nums tracking-widest text-center focus:border-brand focus:outline-none"
               />
               <p className="text-[11px] text-stone-400">El PIN actual sera reemplazado. Avisa al usuario.</p>
             </div>

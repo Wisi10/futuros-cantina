@@ -296,7 +296,7 @@ export default function SupplierProfileModal({ supplierId, supplierName, pending
                               </span>
                             )}
                             {isPartial && (
-                              <span className="px-1 py-0 bg-violet-100 text-violet-700 rounded text-[9px] uppercase tracking-wider font-bold">Parcial</span>
+                              <span className="px-1 py-0 bg-violet-100 text-violet-700 rounded-lg text-[9px] uppercase tracking-wider font-bold">Parcial</span>
                             )}
                           </div>
                           {itemsLabel && (
@@ -338,9 +338,9 @@ export default function SupplierProfileModal({ supplierId, supplierName, pending
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5 text-[11px]">
                               <span className="text-stone-700 font-semibold tabular-nums">{fmtShort(r.restock_date)}</span>
-                              {isPaid && <span className="px-1 bg-green-100 text-green-700 rounded text-[9px] uppercase tracking-wider font-bold">Pagada</span>}
-                              {isPartial && <span className="px-1 bg-violet-100 text-violet-700 rounded text-[9px] uppercase tracking-wider font-bold">Parcial</span>}
-                              {r.payment_status === "pending" && <span className="px-1 bg-amber-100 text-amber-700 rounded text-[9px] uppercase tracking-wider font-bold">Pendiente</span>}
+                              {isPaid && <span className="px-1 bg-green-100 text-green-700 rounded-lg text-[9px] uppercase tracking-wider font-bold">Pagada</span>}
+                              {isPartial && <span className="px-1 bg-violet-100 text-violet-700 rounded-lg text-[9px] uppercase tracking-wider font-bold">Parcial</span>}
+                              {r.payment_status === "pending" && <span className="px-1 bg-amber-100 text-amber-700 rounded-lg text-[9px] uppercase tracking-wider font-bold">Pendiente</span>}
                             </div>
                             {itemsLabel && (
                               <div className="text-[11px] text-stone-600 truncate mt-0.5" title={itemsLabel}>{itemsLabel}</div>
@@ -355,7 +355,7 @@ export default function SupplierProfileModal({ supplierId, supplierName, pending
                               onClick={() => handleRevertPaid(r)}
                               disabled={reverting === r.id}
                               title="Deshacer pagada (se marcó por error)"
-                              className="p-1.5 text-stone-400 hover:text-amber-600 hover:bg-amber-50 rounded disabled:opacity-50 shrink-0"
+                              className="p-1.5 text-stone-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg disabled:opacity-50 shrink-0"
                             >
                               {reverting === r.id ? <Loader2 size={12} className="animate-spin" /> : <Undo2 size={12} />}
                             </button>

@@ -1,3 +1,5 @@
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
 import './globals.css';
 
 export const metadata = {
@@ -30,7 +32,7 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/favicon-2026.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon-2026.png" />
       </head>
-      <body className="bg-brand-cream-light min-h-screen">
+      <body className="bg-brand-cream-light font-sans antialiased min-h-screen">
         {children}
         <script dangerouslySetInnerHTML={{ __html: `if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}` }} />
       </body>

@@ -103,7 +103,7 @@ export default function RewardsConfigView({ user, saleClient }) {
         {loading ? (
           <p className="text-xs text-stone-400 animate-pulse text-center py-8">Cargando premios...</p>
         ) : rewards.length === 0 ? (
-          <div className="bg-stone-50 border border-dashed border-stone-300 rounded-xl p-6 text-center">
+          <div className="bg-stone-50 border border-stone-200 rounded-2xl p-6 text-center">
             <Gift size={28} className="text-stone-300 mx-auto mb-2" />
             <p className="text-sm text-stone-500 font-medium">Sin premios configurados</p>
             <p className="text-xs text-stone-400 mt-1">Marca un producto como canjeable arriba</p>
@@ -130,7 +130,7 @@ export default function RewardsConfigView({ user, saleClient }) {
               return (
                 <div key={r.id} className={`rounded-xl border p-3 ${rowClass}`}>
                   <div className="flex items-center gap-3">
-                    <ProductImage product={r} size={40} className="rounded" />
+                    <ProductImage product={r} size={40} className="rounded-lg" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="text-sm font-bold text-stone-800 truncate">{(r.name || "").trim()}</p>
@@ -149,7 +149,7 @@ export default function RewardsConfigView({ user, saleClient }) {
                               step="50"
                               value={editPts}
                               onChange={(e) => setEditPts(e.target.value)}
-                              className="w-24 border border-stone-300 rounded px-2 py-1 text-xs"
+                              className="w-24 border border-stone-300 rounded-lg px-2 py-1 text-xs"
                               autoFocus
                             />
                             <span className="text-gold font-medium">pts</span>

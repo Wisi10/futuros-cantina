@@ -4,7 +4,7 @@ import { avatarColor, avatarInitials } from "@/lib/clientHelpers";
 
 export default function TopClientsList({ data, onClientClick }) {
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <p className="text-xs text-stone-500 font-semibold uppercase tracking-wider mb-3">Top 5 clientes</p>
       {!data || data.length === 0 ? (
         <p className="text-xs text-stone-400 text-center py-6">Sin clientes en el periodo</p>

@@ -61,7 +61,7 @@ function ProductPicker({ products, value, onChange, onShowAll, isFiltered }) {
   const dropdown = open && typeof document !== "undefined" ? createPortal(
     <div
       ref={dropdownRef}
-      className="bg-white border border-stone-200 rounded-lg shadow-2xl flex flex-col"
+      className="bg-white border border-stone-100 rounded-2xl shadow-2xl flex flex-col"
       style={{
         position: "fixed",
         left: coords.left,
@@ -496,7 +496,7 @@ export default function RestockForm({ products, user, scope = "productos", onRes
   return (
     <div className="space-y-4">
       {/* Paso 1 · Proveedor — encabeza el flow inverso */}
-      <div className="bg-white rounded-xl border border-stone-200 p-4">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4">
         <div className="flex items-start justify-between gap-3 mb-2">
           <div>
             <label className="text-xs font-bold text-brand uppercase tracking-wider block">Paso 1 · Proveedor</label>
@@ -545,7 +545,7 @@ export default function RestockForm({ products, user, scope = "productos", onRes
         )}
       </div>
 
-      <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
         <div className="px-4 py-3 border-b border-stone-100 flex items-start justify-between gap-3">
           <div>
             <h3 className="font-bold text-sm text-stone-700">
@@ -676,7 +676,7 @@ export default function RestockForm({ products, user, scope = "productos", onRes
 
       {/* Paso 3 · Fecha, Pago y Notas */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white rounded-xl border border-stone-200 p-4">
+        <div className="bg-white rounded-2xl border border-stone-100 p-4">
           <label className="text-xs font-medium text-stone-500 block mb-1">Fecha de entrada</label>
           <input
             type="date"
@@ -685,7 +685,7 @@ export default function RestockForm({ products, user, scope = "productos", onRes
             className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:border-brand focus:outline-none"
           />
         </div>
-        <div className="bg-white rounded-xl border border-stone-200 p-4">
+        <div className="bg-white rounded-2xl border border-stone-100 p-4">
           <label className="text-xs font-medium text-stone-500 block mb-1">¿Estado del pago?</label>
           <div className="flex gap-1.5 mb-2">
             <button
@@ -749,7 +749,7 @@ export default function RestockForm({ products, user, scope = "productos", onRes
               : "Vence en esta fecha. Queda en 'Por Pagar' hasta liquidar."}
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-stone-200 p-4">
+        <div className="bg-white rounded-2xl border border-stone-100 p-4">
           <label className="text-xs font-medium text-stone-500 block mb-1">Notas (opcional)</label>
           <input
             type="text"
@@ -762,7 +762,7 @@ export default function RestockForm({ products, user, scope = "productos", onRes
       </div>
 
       {/* Totals & Submit */}
-      <div className="bg-white rounded-xl border border-stone-200 p-4 flex items-center justify-between">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4 flex items-center justify-between">
         <div className="text-sm text-stone-500">
           {validRows.length} producto{validRows.length !== 1 ? "s" : ""} ·
           Total: <span className="font-bold text-brand">${totalCostRef.toFixed(2)}</span>

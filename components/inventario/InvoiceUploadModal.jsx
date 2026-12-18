@@ -310,7 +310,7 @@ export default function InvoiceUploadModal({ products = [], user, onClose, onCon
             <FileText size={18} className="text-brand" />
             <h2 className="font-bold text-stone-800">Subir factura</h2>
           </div>
-          <button onClick={onClose} className="p-1.5 hover:bg-stone-100 rounded transition-colors">
+          <button onClick={onClose} className="p-1.5 hover:bg-stone-100 rounded-lg transition-colors">
             <X size={18} />
           </button>
         </div>
@@ -319,7 +319,7 @@ export default function InvoiceUploadModal({ products = [], user, onClose, onCon
         <div className="flex-1 overflow-auto px-5 py-4 min-h-0">
           {stage === "idle" && (
             <div className="flex flex-col items-center justify-center py-12">
-              <div className="border-2 border-dashed border-stone-300 rounded-xl p-8 text-center w-full max-w-md">
+              <div className="border border-stone-200 bg-stone-50 rounded-2xl p-8 text-center w-full max-w-md">
                 <Upload size={40} className="mx-auto text-stone-400 mb-3" />
                 <p className="text-sm text-stone-600 mb-4">Sube una foto de la factura o nota de entrega del proveedor</p>
                 <input
@@ -507,14 +507,14 @@ function ExtractedEditor({ draft, onUpdate, imageUrl, products }) {
             type="text"
             value={data.supplier_name}
             onChange={(e) => onUpdate({ supplier_name: e.target.value })}
-            className="w-full bg-white border border-stone-300 rounded px-2 py-1 text-sm font-bold focus:border-brand focus:outline-none"
+            className="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-sm font-bold focus:border-brand focus:outline-none"
             placeholder="Nombre del proveedor"
           />
           <input
             type="text"
             value={data.supplier_rif}
             onChange={(e) => onUpdate({ supplier_rif: e.target.value })}
-            className="w-full bg-white border border-stone-300 rounded px-2 py-1 text-xs focus:border-brand focus:outline-none"
+            className="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs focus:border-brand focus:outline-none"
             placeholder="RIF (J-XXXXXXXXX-X)"
           />
 
@@ -527,7 +527,7 @@ function ExtractedEditor({ draft, onUpdate, imageUrl, products }) {
               <select
                 value={data.currency_primary || "USD"}
                 onChange={(e) => onUpdate({ currency_primary: e.target.value })}
-                className="w-full bg-white border border-stone-300 rounded px-2 py-1 text-sm focus:border-brand focus:outline-none"
+                className="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-sm focus:border-brand focus:outline-none"
               >
                 <option value="USD">USD ($)</option>
                 <option value="VES">VES (Bs)</option>
@@ -561,7 +561,7 @@ function ExtractedEditor({ draft, onUpdate, imageUrl, products }) {
       </div>
 
       {/* Items */}
-      <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
         <div className="px-4 py-2 bg-stone-50 text-xs font-medium text-stone-500 uppercase tracking-wider flex justify-between">
           <span>{data.items.length} {data.items.length === 1 ? "ítem" : "ítems"}</span>
           <span className="normal-case font-normal">
@@ -590,7 +590,7 @@ function ExtractedEditor({ draft, onUpdate, imageUrl, products }) {
               const lineVes = qty * Number(it.unit_price_ves || 0);
               return (
                 <tr key={i} className={`border-t border-stone-100 ${it.needs_review ? "bg-amber-50/40" : ""}`}>
-                  <td className="px-2 py-1.5 text-xs text-stone-500 font-mono align-top">{it.code || "—"}</td>
+                  <td className="px-2 py-1.5 text-xs text-stone-500 tabular-nums align-top">{it.code || "—"}</td>
                   <td className="px-2 py-1.5 align-top">
                     <div className="flex items-start gap-1">
                       <input
@@ -664,7 +664,7 @@ function ExtractedEditor({ draft, onUpdate, imageUrl, products }) {
             type="checkbox"
             checked={data.include_iva_in_cost}
             onChange={(e) => onUpdate({ include_iva_in_cost: e.target.checked })}
-            className="rounded"
+            className="rounded-lg"
           />
           <span className="text-xs">
             Incluir IVA ({data.iva_percent || 0}%) en costo del producto
@@ -854,7 +854,7 @@ function ProductPickerModal({ products, initialQuery, matches, onClose, onSelect
       <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[80vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 py-3 border-b border-stone-200">
           <h3 className="font-bold text-sm text-stone-800">Seleccionar o crear producto</h3>
-          <button onClick={onClose} className="p-1 hover:bg-stone-100 rounded"><X size={16} /></button>
+          <button onClick={onClose} className="p-1 hover:bg-stone-100 rounded-lg"><X size={16} /></button>
         </div>
 
         {/* Tabs */}
@@ -910,7 +910,7 @@ function ProductPickerModal({ products, initialQuery, matches, onClose, onSelect
                   <select
                     value={createCategory}
                     onChange={(e) => setCreateCategory(e.target.value)}
-                    className="w-full bg-white border border-stone-300 rounded px-2 py-1.5 text-sm focus:border-brand focus:outline-none"
+                    className="w-full bg-white border border-stone-300 rounded-lg px-2 py-1.5 text-sm focus:border-brand focus:outline-none"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -931,7 +931,7 @@ function ProductPickerModal({ products, initialQuery, matches, onClose, onSelect
                   type="checkbox"
                   checked={createIsCantina}
                   onChange={(e) => setCreateIsCantina(e.target.checked)}
-                  className="rounded"
+                  className="rounded-lg"
                 />
                 <span>Producto de cantina (se vende en POS)</span>
               </label>
@@ -939,7 +939,7 @@ function ProductPickerModal({ products, initialQuery, matches, onClose, onSelect
                 El costo se calcula automáticamente cuando confirmes la entrada (trigger MAC). No hace falta llenarlo aquí.
               </p>
               {createError && (
-                <div className="text-xs text-red-600 bg-red-50 border border-red-200 rounded px-2 py-1">{createError}</div>
+                <div className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-2 py-1">{createError}</div>
               )}
               <button
                 onClick={handleCreate}
@@ -1020,7 +1020,7 @@ function PaymentSection({ draft, onUpdate }) {
             <select
               value={draft.payment_method}
               onChange={(e) => onUpdate({ payment_method: e.target.value })}
-              className="w-full bg-white border border-stone-300 rounded px-2 py-1.5 text-sm focus:border-brand focus:outline-none"
+              className="w-full bg-white border border-stone-300 rounded-lg px-2 py-1.5 text-sm focus:border-brand focus:outline-none"
             >
               {PAYMENT_METHODS.map((m) => (
                 <option key={m.id} value={m.id}>{m.label}</option>
@@ -1050,7 +1050,7 @@ function PaymentSection({ draft, onUpdate }) {
             type="date"
             value={draft.due_date}
             onChange={(e) => onUpdate({ due_date: e.target.value })}
-            className="w-full bg-white border border-stone-300 rounded px-2 py-1.5 text-sm focus:border-brand focus:outline-none"
+            className="w-full bg-white border border-stone-300 rounded-lg px-2 py-1.5 text-sm focus:border-brand focus:outline-none"
           />
           <p className="text-[11px] text-stone-400 mt-1">
             La deuda quedará en "Por pagar" (sub-tab de Inventario). Cuando pagues, capturas la tasa del día.
@@ -1072,7 +1072,7 @@ function EditField({ label, value, onChange, placeholder, type = "text", step })
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder || ""}
-        className="w-full bg-white border border-stone-300 rounded px-2 py-1 text-sm focus:border-brand focus:outline-none"
+        className="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-sm focus:border-brand focus:outline-none"
       />
     </div>
   );

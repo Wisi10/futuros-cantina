@@ -261,7 +261,7 @@ export default function DashboardView({ user, rate, products, embedded = false, 
                     <div key={p.id || p.name} className="flex items-center justify-between text-[11px]">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <span className={`rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-500 shrink-0 ${compact ? "w-4 h-4 text-[9px]" : "w-5 h-5 text-[10px]"}`}>{i + 1}</span>
-                        {!compact && <ProductImage product={productData || { name: p.name }} size={24} className="rounded" />}
+                        {!compact && <ProductImage product={productData || { name: p.name }} size={24} className="rounded-lg" />}
                         <span className="text-stone-700 truncate">{p.name}</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0 ml-2">

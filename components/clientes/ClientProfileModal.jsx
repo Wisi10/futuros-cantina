@@ -350,7 +350,7 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
               )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-lg font-bold text-stone-800 truncate">{fullName || "Cargando..."}</h2>
+                  <h2 className="font-display text-xl font-semibold text-stone-800 truncate">{fullName || "Cargando..."}</h2>
                   {k.is_vip && (
                     <span className="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider">
                       VIP
@@ -417,9 +417,9 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
                 {payTarget.kind === "group" && (
                   <div className="flex gap-1.5 mt-1.5">
                     <button onClick={() => setPayAmount((totalOutstanding / 2).toFixed(2))}
-                      className="text-[11px] px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded text-stone-600">50%</button>
+                      className="text-[11px] px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-600">50%</button>
                     <button onClick={() => setPayAmount(totalOutstanding.toFixed(2))}
-                      className="text-[11px] px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded text-stone-600">Todo</button>
+                      className="text-[11px] px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-600">Todo</button>
                   </div>
                 )}
               </div>
@@ -527,16 +527,16 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
 
                 {/* Resumen deuda + límite */}
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mb-3">
-                  <div className="bg-white border border-stone-200 rounded-lg p-2.5">
+                  <div className="bg-white border border-stone-100 rounded-2xl p-2.5">
                     <p className="text-[10px] uppercase tracking-wider text-stone-500">Deuda actual</p>
                     <p className={`text-lg font-bold ${totalOutstanding > 0 ? "text-red-600" : "text-stone-400"}`}>{formatREF(totalOutstanding)}</p>
                     <p className="text-[10px] text-stone-400">{pendingCredits.length} crédito{pendingCredits.length !== 1 ? "s" : ""} abierto{pendingCredits.length !== 1 ? "s" : ""}</p>
                   </div>
-                  <div className="bg-white border border-stone-200 rounded-lg p-2.5">
+                  <div className="bg-white border border-stone-100 rounded-2xl p-2.5">
                     <div className="flex items-center justify-between">
                       <p className="text-[10px] uppercase tracking-wider text-stone-500">Límite</p>
                       {isAdmin && !editingLimit && (
-                        <button onClick={startEditLimit} className="p-0.5 hover:bg-stone-100 rounded" title="Editar límite">
+                        <button onClick={startEditLimit} className="p-0.5 hover:bg-stone-100 rounded-lg" title="Editar límite">
                           <Edit2 size={10} className="text-stone-400" />
                         </button>
                       )}
@@ -548,13 +548,13 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
                           step="0.01"
                           value={limitDraft}
                           onChange={(e) => setLimitDraft(e.target.value)}
-                          className="w-full border border-stone-300 rounded px-2 py-1 text-sm focus:border-brand focus:outline-none"
+                          className="w-full border border-stone-300 rounded-lg px-2 py-1 text-sm focus:border-brand focus:outline-none"
                           autoFocus
                         />
-                        <button onClick={saveLimit} className="p-1 bg-brand text-white rounded hover:bg-brand-dark">
+                        <button onClick={saveLimit} className="p-1 bg-brand text-white rounded-lg hover:bg-brand-dark">
                           <Check size={12} />
                         </button>
-                        <button onClick={() => setEditingLimit(false)} className="p-1 bg-stone-200 text-stone-600 rounded hover:bg-stone-300">
+                        <button onClick={() => setEditingLimit(false)} className="p-1 bg-stone-200 text-stone-600 rounded-lg hover:bg-stone-300">
                           <X size={12} />
                         </button>
                       </div>
@@ -562,7 +562,7 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
                       <p className="text-lg font-bold text-stone-800">{formatREF(creditLimit)}</p>
                     )}
                   </div>
-                  <div className="bg-white border border-stone-200 rounded-lg p-2.5 col-span-2 md:col-span-1">
+                  <div className="bg-white border border-stone-100 rounded-2xl p-2.5 col-span-2 md:col-span-1">
                     <p className="text-[10px] uppercase tracking-wider text-stone-500">% Usado</p>
                     <p className={`text-lg font-bold ${overLimit ? "text-red-600" : usagePct >= 80 ? "text-yellow-600" : "text-green-600"}`}>{creditLimit > 0 ? `${usagePct}%` : "—"}</p>
                     {creditLimit > 0 && (
@@ -625,7 +625,7 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
                           const days = daysSince(cr.created_at);
                           const orderItems = Array.isArray(cr.order_items) ? cr.order_items : [];
                           return (
-                            <div key={cr.id} className="bg-white border border-stone-200 rounded-lg px-3 py-2 flex items-start justify-between gap-2">
+                            <div key={cr.id} className="bg-white border border-stone-100 rounded-2xl px-3 py-2 flex items-start justify-between gap-2">
                               <div className="flex-1 min-w-0">
                                 <p className="text-xs text-stone-700 flex items-center gap-1.5 flex-wrap">
                                   {cr.source === "legacy" && (
@@ -687,7 +687,7 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
                       {creditPayments.map((p) => {
                         const method = PAYMENT_METHODS.find((m) => m.id === p.payment_method);
                         return (
-                          <div key={p.id} className="bg-white border border-stone-200 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                          <div key={p.id} className="bg-white border border-stone-100 rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
                             <div className="flex-1 min-w-0">
                               <p className="text-xs text-stone-700">
                                 {method ? <><span>{method.icon}</span> {method.label}</> : p.payment_method}
@@ -711,7 +711,7 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
                     return (
                       <div className="space-y-1.5">
                         {closed.map((cr) => (
-                          <div key={cr.id} className="bg-white border border-stone-200 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                          <div key={cr.id} className="bg-white border border-stone-100 rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
                             <div className="flex-1 min-w-0">
                               <p className="text-xs text-stone-600 flex items-center gap-1.5 flex-wrap">
                                 {cr.source === "legacy" && (
@@ -817,7 +817,7 @@ export default function ClientProfileModal({ clientId, user, rate, onClose, onUp
               </div>
               <button
                 onClick={() => !legacySaving && setShowLegacyModal(false)}
-                className="p-1 rounded hover:bg-stone-100 text-stone-500 shrink-0"
+                className="p-1 rounded-lg hover:bg-stone-100 text-stone-500 shrink-0"
                 disabled={legacySaving}
               >
                 <X size={16} />

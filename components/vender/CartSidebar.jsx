@@ -70,7 +70,7 @@ function CartContent({ cart, rate, onUpdateQty, onRemove, onCheckout, saleClient
                           const newQty = Math.min(n, stockMax);
                           onUpdateQty(item.product.id, newQty - item.qty);
                         }}
-                        className="text-sm font-bold w-8 text-center hover:bg-stone-100 rounded py-1 min-h-[40px]"
+                        className="text-sm font-bold w-8 text-center hover:bg-stone-100 rounded-lg py-1 min-h-[40px]"
                         title="Toca para escribir cantidad"
                       >
                         {item.qty}
@@ -106,7 +106,7 @@ function CartContent({ cart, rate, onUpdateQty, onRemove, onCheckout, saleClient
               <Gift size={14} /> Canjear premio ({(saleClient.points || 0).toLocaleString()} pts)
             </button>
             {showRewards && (
-              <div className="absolute bottom-full left-0 right-0 mb-1 bg-white border border-stone-200 rounded-xl shadow-lg max-h-48 overflow-y-auto z-10">
+              <div className="absolute bottom-full left-0 right-0 mb-1 bg-white border border-stone-100 rounded-2xl shadow-lg max-h-48 overflow-y-auto z-10">
                 <div className="p-2">
                   {loadingRewards ? (
                     <p className="text-xs text-stone-400 animate-pulse text-center py-4">Cargando...</p>
@@ -116,7 +116,7 @@ function CartContent({ cart, rate, onUpdateQty, onRemove, onCheckout, saleClient
                     rewards.map(r => (
                       <button key={r.id} onClick={() => { onAddRedemption(r); setShowRewards(false); }}
                         className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-stone-50 transition-colors text-left">
-                        <ProductImage product={r} size={28} className="rounded" />
+                        <ProductImage product={r} size={28} className="rounded-lg" />
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-medium text-stone-800 truncate">{r.name}</p>
                           <p className="text-[10px] text-gold">{r.redemption_cost_points} pts</p>

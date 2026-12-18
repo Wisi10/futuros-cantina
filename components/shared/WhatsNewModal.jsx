@@ -46,7 +46,7 @@ export default function WhatsNewModal({ release, currentUser, onDismiss }) {
               <p className="font-bold text-stone-800">{release.title}</p>
             </div>
           </div>
-          <button onClick={onDismiss} className="p-1 hover:bg-white/50 rounded text-stone-500" title="Cerrar">
+          <button onClick={onDismiss} className="p-1 hover:bg-white/50 rounded-lg text-stone-500" title="Cerrar">
             <X size={16} />
           </button>
         </div>
@@ -69,7 +69,7 @@ export default function WhatsNewModal({ release, currentUser, onDismiss }) {
         <div className="p-5 overflow-y-auto flex-1">
           <div className="flex flex-col items-center text-center mb-4">
             {page.icon && <div className="text-5xl mb-2">{page.icon}</div>}
-            <h3 className="text-lg font-bold text-stone-800">{page.title}</h3>
+            <h3 className="font-display text-xl font-semibold text-stone-800">{page.title}</h3>
             <p className="text-[11px] text-stone-400 mt-1">{release.date} · {idx + 1} de {total}</p>
           </div>
 
@@ -89,7 +89,7 @@ export default function WhatsNewModal({ release, currentUser, onDismiss }) {
           )}
 
           {page.cta && (
-            <p className="mt-4 text-xs text-stone-500 italic border-l-2 border-brand pl-3">
+            <p className="mt-4 text-xs text-stone-600 italic bg-brand-cream rounded-xl p-3">
               💡 {page.cta}
             </p>
           )}
@@ -100,19 +100,19 @@ export default function WhatsNewModal({ release, currentUser, onDismiss }) {
           <button
             onClick={() => setIdx(i => Math.max(0, i - 1))}
             disabled={isFirst}
-            className="flex items-center gap-1 px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-200 rounded disabled:opacity-30 disabled:hover:bg-transparent"
+            className="flex items-center gap-1 px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-200 rounded-lg disabled:opacity-30 disabled:hover:bg-transparent"
           >
             <ChevronLeft size={14} /> Anterior
           </button>
 
           {isLast ? (
             <button onClick={onDismiss}
-              className="flex items-center gap-1.5 px-4 py-1.5 bg-brand hover:bg-brand-dark text-white rounded text-sm font-medium">
+              className="flex items-center gap-1.5 px-4 py-1.5 bg-brand hover:bg-brand-dark text-white rounded-lg text-sm font-medium">
               <CheckCircle2 size={14} /> Entendido
             </button>
           ) : (
             <button onClick={() => setIdx(i => Math.min(pages.length - 1, i + 1))}
-              className="flex items-center gap-1 px-4 py-1.5 bg-brand hover:bg-brand-dark text-white rounded text-sm font-medium">
+              className="flex items-center gap-1 px-4 py-1.5 bg-brand hover:bg-brand-dark text-white rounded-lg text-sm font-medium">
               Siguiente <ChevronRight size={14} />
             </button>
           )}

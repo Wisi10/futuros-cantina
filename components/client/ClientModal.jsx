@@ -269,7 +269,7 @@ export default function ClientModal({ rate, user, onClose, onAssociateClient, in
                 <div className="mt-3 pt-3 border-t border-stone-100">
                   <button
                     onClick={openCreate}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 border-2 border-dashed border-stone-300 hover:border-brand rounded-xl text-xs font-medium text-stone-500 hover:text-brand transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-stone-100 hover:bg-stone-200 rounded-xl text-xs font-medium text-stone-500 hover:text-brand transition-colors"
                   >
                     <UserPlus size={14} /> Crear nuevo cliente
                   </button>
@@ -368,14 +368,14 @@ export default function ClientModal({ rate, user, onClose, onAssociateClient, in
                     <div className="w-14 h-14 rounded-full bg-brand/10 flex items-center justify-center mx-auto mb-2">
                       <User size={24} className="text-brand" />
                     </div>
-                    <h3 className="text-lg font-bold text-stone-800">{profile.full_name || "?"}</h3>
+                    <h3 className="font-display text-xl font-semibold text-stone-800">{profile.full_name || "?"}</h3>
                     <p className="text-xs text-stone-400 mt-0.5">{profile.cedula ? `CI: ${profile.cedula}` : "Sin cedula registrada"}</p>
                   </div>
 
                   {/* Loyalty points */}
                   <div className="bg-gold/5 border border-gold/20 rounded-xl p-4">
                     <p className="text-[10px] uppercase tracking-[1.5px] text-gold font-medium mb-1">Puntos de lealtad</p>
-                    <p className="text-2xl font-bold text-gold">{Number(profile.loyalty_points || 0).toLocaleString()} pts</p>
+                    <p className="font-display text-2xl font-semibold text-gold">{Number(profile.loyalty_points || 0).toLocaleString()} pts</p>
                     {Number(profile.loyalty_points || 0) > 0 && (
                       <button onClick={openRewards}
                         className="mt-2 px-4 py-2 bg-gold text-white rounded-lg text-xs font-medium hover:bg-gold-hover transition-colors flex items-center gap-1.5">
@@ -593,7 +593,7 @@ export default function ClientModal({ rate, user, onClose, onAssociateClient, in
           {view === "redeemSuccess" && lastRedeemed && (
             <div className="text-center py-8">
               <div className="text-5xl mb-4">🎁</div>
-              <h3 className="text-lg font-bold text-stone-800 mb-1">Premio canjeado!</h3>
+              <h3 className="font-display text-xl font-semibold text-stone-800 mb-1">Premio canjeado!</h3>
               <p className="text-sm text-stone-600 mb-1">{lastRedeemed.name}</p>
               <p className="text-xs text-gold font-medium">-{lastRedeemed.points} puntos</p>
               <p className="text-xs text-stone-400 mt-3">Saldo restante: <span className="font-medium">{Number(profile?.loyalty_points || 0).toLocaleString()} pts</span></p>

@@ -104,7 +104,7 @@ export default function ClientesView({ user, rate, saleClient, initialSubTab, on
         <div className="px-3 md:px-6 pt-3 md:pt-6 shrink-0">
           <div className="flex items-center gap-2 mb-3">
             <Users size={20} className="text-brand" />
-            <h1 className="text-lg font-bold text-brand">Clientes</h1>
+            <h1 className="font-display text-xl font-semibold text-brand">Clientes</h1>
           </div>
           <SubTabStrip subTab={subTab} setSubTab={setSubTab} debtorsCount={debtorsCountAll} />
         </div>
@@ -125,7 +125,7 @@ export default function ClientesView({ user, rate, saleClient, initialSubTab, on
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
             <Users size={20} className="text-brand" />
-            <h1 className="text-lg font-bold text-brand">Clientes</h1>
+            <h1 className="font-display text-xl font-semibold text-brand">Clientes</h1>
           </div>
           <div className="flex items-center gap-2">
             {isAdmin && (
@@ -149,28 +149,28 @@ export default function ClientesView({ user, rate, saleClient, initialSubTab, on
         <SubTabStrip subTab={subTab} setSubTab={setSubTab} debtorsCount={kpis.debtorsCount} />
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
-          <div className="bg-white border border-stone-200 rounded-xl p-3">
+          <div className="bg-white border border-stone-100 rounded-2xl p-3">
             <p className="text-[10px] uppercase tracking-wider text-stone-500">Total</p>
             <p className="text-xl font-bold text-stone-800">{kpis.total}</p>
           </div>
-          <div className="bg-white border border-stone-200 rounded-xl p-3">
+          <div className="bg-white border border-stone-100 rounded-2xl p-3">
             <p className="text-[10px] uppercase tracking-wider text-stone-500">Activos mes</p>
             <p className="text-xl font-bold text-stone-800">{kpis.activeMonth}</p>
           </div>
-          <div className="bg-white border border-stone-200 rounded-xl p-3">
+          <div className="bg-white border border-stone-100 rounded-2xl p-3">
             <p className="text-[10px] uppercase tracking-wider text-stone-500">VIP</p>
             <p className="text-xl font-bold text-amber-600">{kpis.vip}</p>
           </div>
-          <div className="bg-white border border-stone-200 rounded-xl p-3">
+          <div className="bg-white border border-stone-100 rounded-2xl p-3">
             <p className="text-[10px] uppercase tracking-wider text-stone-500">Pts circulando</p>
             <p className="text-xl font-bold text-gold">{kpis.ptsCirculating.toLocaleString()}</p>
           </div>
-          <div className="bg-white border border-stone-200 rounded-xl p-3">
+          <div className="bg-white border border-stone-100 rounded-2xl p-3">
             <p className="text-[10px] uppercase tracking-wider text-stone-500">Deuda total</p>
             <p className={`text-xl font-bold ${kpis.totalDebt > 0 ? "text-red-600" : "text-stone-400"}`}>{formatREF(kpis.totalDebt)}</p>
             <p className="text-[10px] text-stone-400 mt-0.5">{kpis.debtorsCount} deudor{kpis.debtorsCount !== 1 ? "es" : ""}</p>
           </div>
-          <div className="bg-white border border-stone-200 rounded-xl p-3">
+          <div className="bg-white border border-stone-100 rounded-2xl p-3">
             <p className="text-[10px] uppercase tracking-wider text-stone-500">Cortesias</p>
             <p className={`text-xl font-bold ${kpis.totalCortesia > 0 ? "text-violet-600" : "text-stone-400"}`}>{formatREF(kpis.totalCortesia)}</p>
             <p className="text-[10px] text-stone-400 mt-0.5">total regalado</p>
@@ -178,7 +178,7 @@ export default function ClientesView({ user, rate, saleClient, initialSubTab, on
         </div>
 
         {/* Rankings panel */}
-        <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+        <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
           <button
             onClick={() => setShowRankings(!showRankings)}
             className="w-full px-4 py-2.5 flex items-center justify-between hover:bg-stone-50 transition-colors"
@@ -196,7 +196,7 @@ export default function ClientesView({ user, rate, saleClient, initialSubTab, on
           )}
         </div>
 
-        <div className="bg-white border border-stone-200 rounded-xl p-3 flex gap-2 flex-wrap items-center">
+        <div className="bg-white border border-stone-100 rounded-2xl p-3 flex gap-2 flex-wrap items-center">
           <div className="relative flex-1 min-w-[180px]">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
             <input
@@ -223,7 +223,7 @@ export default function ClientesView({ user, rate, saleClient, initialSubTab, on
           </select>
         </div>
 
-        <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+        <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
           {loading ? (
             <p className="text-xs text-stone-400 animate-pulse text-center py-8">Cargando clientes...</p>
           ) : rows.length === 0 ? (
@@ -329,7 +329,7 @@ function SubTabStrip({ subTab, setSubTab, debtorsCount = 0 }) {
 
 function RankCard({ title, items, valueFn, valueColor, onClick }) {
   return (
-    <div className="bg-white border border-stone-200 rounded-lg overflow-hidden">
+    <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
       <div className="px-3 py-2 border-b border-stone-100 bg-stone-50">
         <h4 className="text-[10px] uppercase tracking-wider font-bold text-stone-600">{title}</h4>
       </div>
@@ -343,7 +343,7 @@ function RankCard({ title, items, valueFn, valueColor, onClick }) {
               onClick={() => onClick && onClick(r.client_id)}
               className="w-full px-3 py-1.5 flex items-center gap-2 text-xs hover:bg-stone-50 text-left"
             >
-              <span className="text-stone-300 font-mono w-4">{i + 1}</span>
+              <span className="text-stone-300 tabular-nums w-4">{i + 1}</span>
               <span className="flex-1 truncate text-stone-700">{r.name || "(sin nombre)"}</span>
               <span className={`font-bold ${valueColor || "text-stone-700"}`}>{valueFn(r)}</span>
             </button>

@@ -29,7 +29,7 @@ export default function HoursHeatmap({ data }) {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <p className="text-xs text-stone-500 font-semibold uppercase tracking-wider mb-3">Heatmap horas (count)</p>
       <div className="overflow-x-auto">
         <table className="text-xs border-separate" style={{ borderSpacing: "4px" }}>
@@ -55,7 +55,7 @@ export default function HoursHeatmap({ data }) {
                         background: colorFor(v, max),
                         minWidth: 56,
                       }}
-                      className="text-center text-[11px] font-bold text-stone-700 rounded px-2 py-2"
+                      className="text-center text-[11px] font-bold text-stone-700 rounded-lg px-2 py-2"
                     >
                       {v > 0 ? v : ""}
                     </td>

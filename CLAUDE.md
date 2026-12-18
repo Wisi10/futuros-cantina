@@ -69,7 +69,9 @@ Lee este archivo PRIMERO en cada sesion. Para features historicas ver `RESUMEN.m
   - Rojo: pendiente consumir, sin stock, perdida, RESTA
   - Violeta: parcial (intercompany)
 - Badges chicos: `text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded`
-- Cards: `bg-white rounded-xl border border-stone-200 p-3`
+- Cards: `bg-white rounded-2xl border border-stone-100 p-3`
+- Tipografia: Inter (`font-sans`, por defecto) y Fraunces (`font-display`) para titulos y montos grandes
+- Sin rosado, sin barras laterales de color (`border-l-4`) ni bordes punteados
 
 ### Filenames
 - Componentes PascalCase: `EventDetailModal.jsx`, `CategoriesEditor.jsx`

@@ -1475,7 +1475,7 @@ function POSPageInner() {
       {showConfirm && pendingPayment && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full">
-            <h3 className="text-lg font-bold text-stone-800 mb-2">
+            <h3 className="font-display text-xl font-semibold text-stone-800 mb-2">
               {pendingPayment.type === "credit" ? "Confirmar credito?" : "Confirmar venta?"}
             </h3>
             <div className="bg-stone-50 rounded-xl p-3 mb-4 space-y-1">

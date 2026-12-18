@@ -15,7 +15,7 @@ const HEADER_HEIGHT = 44;
 
 const ACTIVITY_META = {
   alquiler:    { label: "Alquiler",    bg: "bg-blue-100",   text: "text-blue-700",   border: "border-blue-400",   icon: Activity,  hex: "#3b82f6" },
-  cumpleanos:  { label: "Cumpleaños",  bg: "bg-pink-100",   text: "text-pink-700",   border: "border-pink-400",   icon: Cake,      hex: "#ec4899" },
+  cumpleanos:  { label: "Cumpleaños",  bg: "bg-sky-100",   text: "text-sky-700",   border: "border-sky-400",   icon: Cake,      hex: "#0ea5e9" },
   academia:    { label: "Academia",    bg: "bg-green-100",  text: "text-green-700",  border: "border-green-400",  icon: Trophy,    hex: "#22c55e" },
   torneo:      { label: "Torneo",      bg: "bg-purple-100", text: "text-purple-700", border: "border-purple-400", icon: Trophy,    hex: "#a855f7" },
   evento:      { label: "Evento",      bg: "bg-amber-100",  text: "text-amber-700",  border: "border-amber-400",  icon: Briefcase, hex: "#f59e0b" },
@@ -108,7 +108,7 @@ export default function CalendarioView({ user, rate, onNavigate }) {
     <div className="h-full flex flex-col overflow-hidden">
       <div className="px-6 pt-6 pb-2 shrink-0">
         <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
-          <h1 className="font-bold text-brand text-lg flex items-center gap-2">
+          <h1 className="font-display font-semibold text-brand text-xl flex items-center gap-2">
             <CalendarRange size={20} /> Calendario
           </h1>
         </div>
@@ -175,7 +175,7 @@ export default function CalendarioView({ user, rate, onNavigate }) {
             ) : courts.length === 0 ? (
               <p className="text-sm text-stone-400 py-8 text-center">No hay canchas configuradas.</p>
             ) : (
-              <div className="bg-white rounded-xl border border-stone-200 overflow-hidden h-full flex flex-col">
+              <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden h-full flex flex-col">
                 <div className="overflow-auto flex-1">
                   <div className="min-w-max">
                     <div className="flex border-b border-stone-200 sticky top-0 bg-white z-30" style={{ height: HEADER_HEIGHT }}>
@@ -260,7 +260,7 @@ function BookingTile({ booking }) {
 
   return (
     <div
-      className={`absolute left-0.5 right-0.5 ${meta.bg} ${meta.text} border-l-4 ${meta.border} rounded-r-md px-1.5 py-1 overflow-hidden`}
+      className={`absolute left-0.5 right-0.5 ${meta.bg} ${meta.text} rounded-xl px-2 py-1 overflow-hidden`}
       style={{ top: `${offsetTop}px`, height: `${height}px`, zIndex: 10 }}
     >
       <div className="text-[11px] opacity-80 font-semibold leading-tight tabular-nums">{timeRange}</div>

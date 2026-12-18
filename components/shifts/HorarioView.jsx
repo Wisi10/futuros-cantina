@@ -116,7 +116,7 @@ export default function HorarioView({ user }) {
         Horario semanal recurrente. Click en una celda {isAdmin ? "para asignar/editar" : "(solo admin puede editar)"}.
       </p>
 
-      <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-stone-100 overflow-x-auto">
         <table className="w-full text-xs min-w-[680px]">
           <thead>
             <tr className="bg-stone-50 text-stone-500 uppercase tracking-wider">
@@ -141,7 +141,7 @@ export default function HorarioView({ user }) {
                       <button
                         onClick={() => openCell(emp.id, dow)}
                         disabled={!isAdmin}
-                        className={`w-full px-1.5 py-1.5 rounded text-[10px] transition-colors ${
+                        className={`w-full px-1.5 py-1.5 rounded-lg text-[10px] transition-colors ${
                           has
                             ? "bg-brand/10 text-brand font-medium hover:bg-brand/20"
                             : "bg-stone-50 text-stone-300 hover:bg-stone-100"
@@ -149,8 +149,8 @@ export default function HorarioView({ user }) {
                       >
                         {has ? (
                           <>
-                            <div className="font-mono">{fmtTime(t.start_time)}</div>
-                            <div className="font-mono">{fmtTime(t.end_time)}</div>
+                            <div className="tabular-nums">{fmtTime(t.start_time)}</div>
+                            <div className="tabular-nums">{fmtTime(t.end_time)}</div>
                           </>
                         ) : (
                           <Plus size={10} className="mx-auto" />

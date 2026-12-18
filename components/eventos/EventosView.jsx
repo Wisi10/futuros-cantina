@@ -56,8 +56,8 @@ function DateBlock({ iso, accent = "text-gold" }) {
   const [y, m, d] = iso.slice(0, 10).split("-");
   const monthIdx = parseInt(m, 10) - 1;
   return (
-    <div className="flex flex-col items-center justify-center bg-white border border-stone-200 rounded-lg px-2 py-1 shrink-0 w-14">
-      <div className="text-2xl font-bold leading-none text-stone-800">{d}</div>
+    <div className="flex flex-col items-center justify-center bg-white border border-stone-100 rounded-2xl px-2 py-1 shrink-0 w-14">
+      <div className="font-display text-2xl font-semibold leading-none text-stone-800">{d}</div>
       <div className={`text-[10px] font-bold tracking-wider mt-0.5 ${accent}`}>
         {MONTH_SHORT[monthIdx] || ""}
       </div>
@@ -201,11 +201,11 @@ export default function EventosView({ user, rate, onNavigate }) {
         <section>
           <div className="flex items-baseline justify-between mb-2 px-1">
             <div>
-              <h2 className="text-base md:text-lg font-bold text-stone-800">Eventos del mes</h2>
+              <h2 className="text-base md:font-display text-xl font-semibold text-stone-800">Eventos del mes</h2>
               <p className="text-xs text-stone-500">Combo cobrado al cliente por el complejo (lectura)</p>
             </div>
           </div>
-          <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+          <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
             {loading ? (
               <div className="p-6 text-center text-stone-400 text-sm animate-pulse">Cargando...</div>
             ) : sectionOneRows.length === 0 ? (
@@ -213,7 +213,7 @@ export default function EventosView({ user, rate, onNavigate }) {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 p-3">
                 {sectionOneRows.map((r) => {
-                  const accent = isThisWeek(r.event_date) ? "border-l-4 border-l-gold" : "";
+                  const accent = isThisWeek(r.event_date) ? "ring-1 ring-inset ring-gold" : "";
                   const pendingConsume = !r.is_consumed && (r.event_date || "") < today;
                   return (
                     <button
@@ -257,7 +257,7 @@ export default function EventosView({ user, rate, onNavigate }) {
         <section>
           <div className="flex items-baseline justify-between mb-2 px-1">
             <div>
-              <h2 className="text-base md:text-lg font-bold text-stone-800">Deuda intercompania</h2>
+              <h2 className="text-base md:font-display text-xl font-semibold text-stone-800">Deuda intercompania</h2>
               <p className="text-xs text-stone-500">Lo que el complejo debe a la cantina por insumos</p>
             </div>
           </div>
@@ -266,19 +266,19 @@ export default function EventosView({ user, rate, onNavigate }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
             <div className="md:col-span-1 bg-white rounded-2xl p-4 md:p-5 border border-stone-200">
               <div className="text-xs text-stone-500 mb-1">Saldo a favor de cantina</div>
-              <div className="text-2xl md:text-3xl font-bold text-brand">
+              <div className="text-2xl md:font-display text-3xl font-semibold text-brand">
                 {formatREF(summary?.saldo_a_favor_ref || 0)}
               </div>
               <div className="text-sm text-stone-500 mt-0.5">{formatBs(summary?.saldo_a_favor_ref || 0, rate?.eur)}</div>
             </div>
             <div className="bg-white rounded-2xl p-4 md:p-5 border border-stone-200">
               <div className="text-xs text-stone-500 mb-1">Eventos pendientes</div>
-              <div className="text-2xl md:text-3xl font-bold text-stone-700">{summary?.pending_count || 0}</div>
+              <div className="text-2xl md:font-display text-3xl font-semibold text-stone-700">{summary?.pending_count || 0}</div>
               <div className="text-sm text-stone-500 mt-0.5">sin saldar</div>
             </div>
             <div className="bg-white rounded-2xl p-4 md:p-5 border border-stone-200">
               <div className="text-xs text-stone-500 mb-1">Saldado este mes</div>
-              <div className="text-2xl md:text-3xl font-bold text-gold">
+              <div className="text-2xl md:font-display text-3xl font-semibold text-gold">
                 {formatREF(summary?.settled_month_ref || 0)}
               </div>
               <div className="text-sm text-stone-500 mt-0.5">{summary?.transfers_month_count || 0} transferencia(s)</div>
@@ -326,7 +326,7 @@ export default function EventosView({ user, rate, onNavigate }) {
           </div>
 
           {/* List */}
-          <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+          <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
             {loading ? (
               <div className="p-8 text-center text-stone-400 text-sm animate-pulse">Cargando...</div>
             ) : filteredDebtRows.length === 0 ? (

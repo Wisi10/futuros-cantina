@@ -115,7 +115,7 @@ export default function PorPagarView({ user, rate }) {
       <div className="bg-gradient-to-r from-brand to-brand-dark rounded-xl p-4 text-white flex items-center justify-between">
         <div>
           <div className="text-xs uppercase tracking-wider opacity-80">Deuda total a proveedores</div>
-          <div className="text-2xl font-bold mt-0.5">${grandTotal.toFixed(2)}</div>
+          <div className="font-display text-2xl font-semibold mt-0.5">${grandTotal.toFixed(2)}</div>
           {usdRate && (
             <div className="text-sm opacity-80 mt-0.5">
               ≈ Bs {(grandTotal * usdRate).toLocaleString("es-VE", { maximumFractionDigits: 0 })}
@@ -125,7 +125,7 @@ export default function PorPagarView({ user, rate }) {
         </div>
         <div className="text-right">
           <div className="text-xs uppercase tracking-wider opacity-80">Proveedores</div>
-          <div className="text-2xl font-bold mt-0.5">{grouped.length}</div>
+          <div className="font-display text-2xl font-semibold mt-0.5">{grouped.length}</div>
           <div className="text-xs opacity-80 mt-0.5">{restocks.length} factura{restocks.length !== 1 ? "s" : ""}</div>
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function PorPagarView({ user, rate }) {
           <button
             key={g.supplier}
             onClick={() => setOpenSupplier(g.supplier)}
-            className="bg-white rounded-xl border border-stone-200 hover:border-brand hover:shadow-sm transition-all px-4 py-3 flex items-center justify-between gap-3 text-left"
+            className="bg-white rounded-2xl border border-stone-100 hover:border-brand hover:shadow-sm transition-all px-4 py-3 flex items-center justify-between gap-3 text-left"
           >
             <div className="min-w-0 flex-1">
               <div className="font-medium text-stone-800 truncate">{g.supplier}</div>

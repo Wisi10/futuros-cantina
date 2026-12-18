@@ -13,7 +13,7 @@ module.exports = {
           light: '#6b2d40',
           cream: {
             DEFAULT: '#f5f1eb',
-            light: '#faf8f5',
+            light: '#f6f2ec',
           },
         },
         gold: {
@@ -23,6 +23,10 @@ module.exports = {
         ok: '#2E7D32',
         danger: '#C62828',
         warn: '#F9A825',
+      },
+      fontFamily: {
+        sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Fraunces Variable"', 'Fraunces', 'Georgia', 'serif'],
       },
     },
   },

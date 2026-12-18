@@ -85,7 +85,7 @@ export default function CategoriesEditor({ user }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-bold text-sm text-stone-700 flex items-center gap-2">
           <Tag size={14} /> Categorías de productos
@@ -105,12 +105,12 @@ export default function CategoriesEditor({ user }) {
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Nombre de categoría"
-            className="flex-1 border border-stone-300 rounded px-2 py-1 text-sm focus:border-brand focus:outline-none"
+            className="flex-1 border border-stone-300 rounded-lg px-2 py-1 text-sm focus:border-brand focus:outline-none"
           />
-          <button onClick={handleAdd} disabled={!newName.trim()} className="p-1.5 rounded bg-brand text-white disabled:opacity-50">
+          <button onClick={handleAdd} disabled={!newName.trim()} className="p-1.5 rounded-lg bg-brand text-white disabled:opacity-50">
             <Check size={14} />
           </button>
-          <button onClick={() => { setAdding(false); setNewName(""); }} className="p-1.5 rounded hover:bg-stone-200 text-stone-500">
+          <button onClick={() => { setAdding(false); setNewName(""); }} className="p-1.5 rounded-lg hover:bg-stone-200 text-stone-500">
             <X size={14} />
           </button>
         </div>
@@ -128,14 +128,14 @@ export default function CategoriesEditor({ user }) {
             const isSaving = savingId === c.id;
             const canDelete = cnt === 0 && isAdmin;
             return (
-              <div key={c.id} className="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-stone-50">
+              <div key={c.id} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-stone-50">
                 {isEditing ? (
                   <input
                     type="text"
                     autoFocus
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="flex-1 border border-stone-300 rounded px-2 py-1 text-sm focus:border-brand focus:outline-none"
+                    className="flex-1 border border-stone-300 rounded-lg px-2 py-1 text-sm focus:border-brand focus:outline-none"
                   />
                 ) : (
                   <span className="flex-1 text-sm text-stone-800">{c.name}</span>
@@ -147,19 +147,19 @@ export default function CategoriesEditor({ user }) {
                   <div className="flex items-center gap-0.5">
                     {isEditing ? (
                       <>
-                        <button onClick={() => saveEdit(c)} disabled={isSaving} className="p-1.5 rounded bg-brand text-white disabled:opacity-50">
+                        <button onClick={() => saveEdit(c)} disabled={isSaving} className="p-1.5 rounded-lg bg-brand text-white disabled:opacity-50">
                           {isSaving ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
                         </button>
-                        <button onClick={cancelEdit} disabled={isSaving} className="p-1.5 rounded hover:bg-stone-200 text-stone-500">
+                        <button onClick={cancelEdit} disabled={isSaving} className="p-1.5 rounded-lg hover:bg-stone-200 text-stone-500">
                           <X size={12} />
                         </button>
                       </>
                     ) : (
                       <>
-                        <button onClick={() => startEdit(c)} className="p-1.5 rounded hover:bg-stone-100 text-stone-500" title="Renombrar">
+                        <button onClick={() => startEdit(c)} className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-500" title="Renombrar">
                           <Edit2 size={12} />
                         </button>
-                        <button onClick={() => handleDelete(c)} disabled={!canDelete || isSaving} className="p-1.5 rounded hover:bg-stone-100 text-stone-400 hover:text-red-500 disabled:opacity-30 disabled:cursor-not-allowed" title={canDelete ? "Borrar" : "No se puede: hay productos usando"}>
+                        <button onClick={() => handleDelete(c)} disabled={!canDelete || isSaving} className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-400 hover:text-red-500 disabled:opacity-30 disabled:cursor-not-allowed" title={canDelete ? "Borrar" : "No se puede: hay productos usando"}>
                           <Trash2 size={12} />
                         </button>
                       </>

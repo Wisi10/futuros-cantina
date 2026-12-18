@@ -33,7 +33,7 @@ export default function PinLogin({ onLogin, error, loading }) {
   return (
     <div className="min-h-screen bg-brand-cream flex flex-col items-center justify-center p-4">
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-brand mb-1">Futuros</h1>
+        <h1 className="font-display text-3xl font-semibold text-brand mb-1">Futuros</h1>
         <p className="text-brand/60 text-sm">Cantina POS</p>
       </div>
 
@@ -75,7 +75,7 @@ export default function PinLogin({ onLogin, error, loading }) {
                 key={k}
                 onClick={() => handleDigit(String(k))}
                 disabled={loading}
-                className="h-16 rounded-xl bg-brand-cream-light text-brand text-2xl font-bold active:bg-brand active:text-white transition-colors disabled:opacity-50"
+                className="h-16 rounded-xl bg-brand-cream-light text-brand font-display text-2xl font-semibold active:bg-brand active:text-white transition-colors disabled:opacity-50"
               >
                 {k}
               </button>

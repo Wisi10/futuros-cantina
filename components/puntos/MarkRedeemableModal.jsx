@@ -180,7 +180,7 @@ export default function MarkRedeemableModal({ user, onClose, onMarked }) {
                           onClick={() => setSelectedProduct(p)}
                           className="w-full flex items-center gap-3 p-2.5 rounded-lg border border-stone-200 hover:border-brand hover:bg-stone-50 transition-colors"
                         >
-                          <ProductImage product={p} size={32} className="rounded" />
+                          <ProductImage product={p} size={32} className="rounded-lg" />
                           <div className="flex-1 min-w-0 text-left">
                             <p className="text-sm font-medium text-stone-700 truncate">{(p.name || "").trim()}</p>
                             <p className="text-[11px] text-stone-400">
@@ -198,7 +198,7 @@ export default function MarkRedeemableModal({ user, onClose, onMarked }) {
         ) : (
           <div className="px-5 pb-5 space-y-3">
             <div className="bg-gold/5 border border-gold/20 rounded-xl p-3 flex items-center gap-3">
-              <ProductImage product={selectedProduct} size={48} className="rounded" />
+              <ProductImage product={selectedProduct} size={48} className="rounded-lg" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-bold text-stone-800 truncate">{(selectedProduct.name || "").trim()}</p>
                 <p className="text-[11px] text-stone-500">stock: {Number(selectedProduct.stock_quantity || 0)}</p>

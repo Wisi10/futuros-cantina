@@ -56,7 +56,7 @@ export default function TopProductsBarChart({ data }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <p className="text-xs text-stone-500 font-semibold uppercase tracking-wider mb-2">Top 10 productos</p>
       {labels.length === 0 ? (
         <p className="text-xs text-stone-400 text-center py-6">Sin ventas</p>

@@ -35,7 +35,7 @@ function IngredientPicker({ ingredients, value, onChange }) {
         <Search size={12} className="text-stone-400 shrink-0" />
       </button>
       {open && (
-        <div className="absolute z-30 mt-1 w-full bg-white border border-stone-200 rounded-lg shadow-xl max-h-72 overflow-hidden flex flex-col">
+        <div className="absolute z-30 mt-1 w-full bg-white border border-stone-100 rounded-2xl shadow-xl max-h-72 overflow-hidden flex flex-col">
           <div className="p-2 border-b border-stone-100 relative">
             <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
             <input
@@ -44,7 +44,7 @@ function IngredientPicker({ ingredients, value, onChange }) {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Buscar ingrediente..."
-              className="w-full border border-stone-200 rounded pl-8 pr-7 py-1.5 text-sm focus:outline-none focus:border-brand"
+              className="w-full border border-stone-200 rounded-lg pl-8 pr-7 py-1.5 text-sm focus:outline-none focus:border-brand"
             />
             {q && (
               <button onClick={() => setQ("")} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600">
@@ -534,7 +534,7 @@ export default function CreateProductModal({ user, onClose, onCreated, scope = "
                   autoFocus
                 />
                 {dupWarning && (
-                  <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded p-2 mt-1.5">
+                  <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-1.5">
                     ⚠️ Ya existe <b>{dupWarning.name}</b> ({dupWarning.type}). Si quieres agregar inventario al existente, cierra esto y usa Registrar entrada.
                   </p>
                 )}

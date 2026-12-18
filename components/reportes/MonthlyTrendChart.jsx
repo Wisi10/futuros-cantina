@@ -75,7 +75,7 @@ export default function MonthlyTrendChart({ data, onMonthClick }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <div className="flex items-center justify-between mb-2">
         <p className="text-xs text-stone-500 font-semibold uppercase tracking-wider">
           Ventas últimos 12 meses

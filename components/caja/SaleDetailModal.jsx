@@ -136,7 +136,7 @@ export default function SaleDetailModal({ sale, rate, onClose }) {
               <div className="flex items-center gap-3 mt-1 text-[11px] text-stone-500">
                 <span className="flex items-center gap-1"><Clock size={10} /> {dateStr} · {time}</span>
                 {saleSnapshot.has_factura && <span className="bg-brand/10 text-brand px-1.5 py-0.5 rounded font-medium">Con IVA</span>}
-                {saleSnapshot.invoice_number && <span className="bg-stone-100 text-stone-600 px-1.5 py-0.5 rounded font-mono">Fac #{String(saleSnapshot.invoice_number).padStart(6, "0")}</span>}
+                {saleSnapshot.invoice_number && <span className="bg-stone-100 text-stone-600 px-1.5 py-0.5 rounded tabular-nums">Fac #{String(saleSnapshot.invoice_number).padStart(6, "0")}</span>}
               </div>
             </div>
             <button onClick={onClose} className="p-1 hover:bg-stone-100 rounded-lg">
@@ -161,7 +161,7 @@ export default function SaleDetailModal({ sale, rate, onClose }) {
             {/* Items */}
             <div>
               <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Items</p>
-              <div className="bg-white border border-stone-200 rounded-lg overflow-hidden">
+              <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
                 <table className="w-full text-xs">
                   <thead className="bg-stone-50 text-stone-500">
                     <tr>
@@ -190,7 +190,7 @@ export default function SaleDetailModal({ sale, rate, onClose }) {
             </div>
 
             {/* Totales */}
-            <div className="bg-white border border-stone-200 rounded-lg p-3 space-y-1 text-sm">
+            <div className="bg-white border border-stone-100 rounded-2xl p-3 space-y-1 text-sm">
               {saleSnapshot.has_factura && (
                 <>
                   <div className="flex justify-between text-xs text-stone-500">
@@ -219,7 +219,7 @@ export default function SaleDetailModal({ sale, rate, onClose }) {
             {payments.length > 0 && (
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Pagos</p>
-                <div className="bg-white border border-stone-200 rounded-lg overflow-hidden">
+                <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
                   <table className="w-full text-xs">
                     <tbody>
                       {payments.map((p, i) => (

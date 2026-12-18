@@ -14,7 +14,7 @@ export default function TurnosGuide() {
       </div>
 
       {/* Abrir turno */}
-      <div className="bg-white border border-stone-200 rounded-xl p-4">
+      <div className="bg-white border border-stone-100 rounded-2xl p-4">
         <div className="flex items-center gap-2 mb-3">
           <span className="w-8 h-8 rounded-full bg-ok/15 flex items-center justify-center shrink-0">
             <Sun size={18} className="text-ok" />
@@ -31,7 +31,7 @@ export default function TurnosGuide() {
       </div>
 
       {/* Cerrar turno */}
-      <div className="bg-white border border-stone-200 rounded-xl p-4">
+      <div className="bg-white border border-stone-100 rounded-2xl p-4">
         <div className="flex items-center gap-2 mb-3">
           <span className="w-8 h-8 rounded-full bg-brand/10 flex items-center justify-center shrink-0">
             <Moon size={18} className="text-brand" />
@@ -40,7 +40,7 @@ export default function TurnosGuide() {
           <span className="text-[10px] text-stone-400">· al terminar la noche</span>
         </div>
         <ol className="space-y-2 text-sm text-stone-600">
-          <li className="flex gap-2"><b className="text-brand">1.</b> En <b>Vender</b>, tocá la <b>barra del turno</b> de arriba (la que dice <span className="font-mono text-xs">REF ... · ... ventas</span>).</li>
+          <li className="flex gap-2"><b className="text-brand">1.</b> En <b>Vender</b>, tocá la <b>barra del turno</b> de arriba (la que dice <span className="tabular-nums text-xs">REF ... · ... ventas</span>).</li>
           <li className="flex gap-2"><b className="text-brand">2.</b> La app te muestra el <b>efectivo esperado</b> (Bs y USD).</li>
           <li className="flex gap-2"><b className="text-brand">3.</b> <b>Contá la plata real</b> de la gaveta y escribila en <b>contado Bs</b> y <b>contado USD</b>.</li>
           <li className="flex gap-2"><b className="text-brand">4.</b> Mirá la <b>diferencia</b>: 🟢 cuadra · 🟡 sobra · 🔴 falta.</li>
@@ -53,7 +53,7 @@ export default function TurnosGuide() {
       </div>
 
       {/* Cuándo */}
-      <div className="bg-white border border-stone-200 rounded-xl p-4">
+      <div className="bg-white border border-stone-100 rounded-2xl p-4">
         <h3 className="text-base font-bold text-stone-800 mb-3">¿Cuándo hacer cada cosa?</h3>
         <div className="space-y-2">
           <div className="flex items-center gap-3 text-sm">
@@ -75,7 +75,7 @@ export default function TurnosGuide() {
       </div>
 
       {/* Problemas */}
-      <div className="bg-white border border-stone-200 rounded-xl p-4">
+      <div className="bg-white border border-stone-100 rounded-2xl p-4">
         <h3 className="text-base font-bold text-stone-800 mb-3">Problemas comunes</h3>
         <div className="space-y-3 text-sm text-stone-600">
           <div className="flex gap-2">

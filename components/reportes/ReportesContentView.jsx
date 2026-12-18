@@ -64,11 +64,11 @@ function HeatMap({ sales, loading, rate }) {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl border border-stone-200 p-4 mt-4">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4 mt-4">
         <p className="text-xs text-stone-500 mb-3 font-medium">Mapa de calor — ultimos 30 dias</p>
         <div className="grid gap-1" style={{ gridTemplateColumns: "60px repeat(14, 1fr)" }}>
           {Array.from({ length: 7 * 15 }, (_, i) => (
-            <div key={i} className={`rounded ${i % 15 === 0 ? "h-6" : "h-6 bg-stone-100 animate-pulse"}`} />
+            <div key={i} className={`rounded-lg ${i % 15 === 0 ? "h-6" : "h-6 bg-stone-100 animate-pulse"}`} />
           ))}
         </div>
       </div>
@@ -78,7 +78,7 @@ function HeatMap({ sales, loading, rate }) {
   const hasData = maxVal > 0;
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4 mt-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4 mt-4">
       <p className="text-xs text-stone-500 mb-3 font-medium">Mapa de calor — ultimos 30 dias ($ por franja)</p>
 
       {!hasData ? (
@@ -137,7 +137,7 @@ function HeatMap({ sales, loading, rate }) {
 function KpiCard({ label, value, sub, change, hasPrev, partial, count, color }) {
   const showComparison = typeof change === "number" || hasPrev === true;
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <p className="text-xs text-stone-500 mb-1">{label}</p>
       <p className={`text-xl font-bold ${color || "text-stone-800"}`}>{value}</p>
       {sub && <p className="text-[10px] text-stone-400">{sub}</p>}
@@ -479,7 +479,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
   return (
     <div className="h-full overflow-auto p-6 space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="font-bold text-brand text-lg flex items-center gap-2">
+        <h1 className="font-display font-semibold text-brand text-xl flex items-center gap-2">
           <BarChart3 size={20} /> Reportes
         </h1>
         <button onClick={exportExcel} disabled={exporting || loading}
@@ -547,22 +547,22 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
         <KpiCard label="Items por venta" value={itemsPorVenta.toFixed(1)} sub="promedio por transaccion" />
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-white rounded-xl border border-stone-200 p-4">
+        <div className="bg-white rounded-2xl border border-stone-100 p-4">
           <p className="text-xs text-stone-500 mb-1">Gastos</p>
           <p className="text-xl font-bold text-red-600">{formatREF(totalExpRef)}</p>
           <p className="text-xs text-stone-400">{expenses.length} gastos</p>
         </div>
-        <div className="bg-white rounded-xl border border-stone-200 p-4">
+        <div className="bg-white rounded-2xl border border-stone-100 p-4">
           <p className="text-xs text-stone-500 mb-1">Utilidad</p>
           <p className={`text-xl font-bold ${utilidad >= 0 ? "text-green-600" : "text-red-600"}`}>{formatREF(utilidad)}</p>
           <p className="text-xs text-stone-400">{totalSalesRef > 0 ? `${((utilidad / totalSalesRef) * 100).toFixed(0)}% margen` : "—"}</p>
         </div>
-        <div className="bg-white rounded-xl border border-stone-200 p-4">
+        <div className="bg-white rounded-2xl border border-stone-100 p-4">
           <p className="text-xs text-stone-500 mb-1">Creditos</p>
           <p className="text-xl font-bold text-yellow-600">{formatREF(totalCreditsOutstanding)}</p>
           <p className="text-xs text-stone-400">{credits.length} pendientes</p>
         </div>
-        <div className="bg-white rounded-xl border border-stone-200 p-4">
+        <div className="bg-white rounded-2xl border border-stone-100 p-4">
           <p className="text-xs text-stone-500 mb-1">Anulaciones</p>
           <p className="text-xl font-bold text-stone-600">{voidedCount}</p>
           <p className="text-xs text-stone-400">
@@ -616,7 +616,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
           {/* P&L by product */}
           {/* ─── Top 10 Productos ─── */}
           {top10.length > 0 && (
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
               <div className="px-4 py-3 border-b border-stone-100">
                 <h2 className="font-bold text-sm text-stone-700">Top 10 productos del periodo</h2>
               </div>
@@ -637,7 +637,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
                         <td className="px-3 py-2 text-stone-400 text-xs">{i + 1}</td>
                         <td className="px-3 py-2 font-medium text-stone-800 flex items-center gap-2">
                           {prod?.photo_url ? (
-                            <img src={prod.photo_url} alt="" className="w-6 h-6 rounded object-cover shrink-0" loading="lazy" />
+                            <img src={prod.photo_url} alt="" className="w-6 h-6 rounded-lg object-cover shrink-0" loading="lazy" />
                           ) : (
                             <span className="text-base shrink-0">{prod?.emoji || "🍽️"}</span>
                           )}
@@ -655,7 +655,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
 
           {/* ─── P&L por producto (existente) ─── */}
           {plRows.length > 0 && (
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
               <div className="px-4 py-3 border-b border-stone-100">
                 <h2 className="font-bold text-sm text-stone-700">P&L por producto</h2>
               </div>
@@ -692,7 +692,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
 
           {/* ─── Slow Movers (14 dias) ─── */}
           {slowMovers.length > 0 && (
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
               <div className="px-4 py-3 border-b border-stone-100">
                 <h2 className="font-bold text-sm text-stone-700">Productos sin movimiento (14 dias)</h2>
                 <p className="text-[10px] text-stone-400 mt-0.5">{slowMovers.length} productos sin ventas en los ultimos 14 dias</p>
@@ -710,7 +710,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
                       <tr key={p.id} className="border-t border-stone-100">
                         <td className="px-3 py-2 font-medium text-stone-800 flex items-center gap-2">
                           {p.photo_url ? (
-                            <img src={p.photo_url} alt="" className="w-5 h-5 rounded object-cover shrink-0" loading="lazy" />
+                            <img src={p.photo_url} alt="" className="w-5 h-5 rounded-lg object-cover shrink-0" loading="lazy" />
                           ) : (
                             <span className="text-sm shrink-0">{p.emoji || "🍽️"}</span>
                           )}
@@ -736,7 +736,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
             const maxMethod = Math.max(...Object.values(methodTotals));
             const entries = Object.entries(methodTotals).sort((a, b) => b[1] - a[1]);
             return (
-              <div className="bg-white rounded-xl border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <h2 className="font-bold text-sm text-stone-700 mb-3">Ventas por metodo de pago</h2>
                 <div className="space-y-3">
                   {entries.map(([m, total]) => {
@@ -761,7 +761,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
 
           {/* Pending credits */}
           {credits.length > 0 && (
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
               <div className="px-4 py-3 border-b border-stone-100 flex items-center justify-between">
                 <h2 className="font-bold text-sm text-stone-700">Creditos pendientes</h2>
                 {onNavigateToDeudores && (
@@ -802,7 +802,7 @@ export default function ReportesContentView({ user, rate, onNavigateToDeudores }
 
           {/* Sales history */}
           {sales.length > 0 && (
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
               <div className="px-4 py-3 border-b border-stone-100">
                 <h2 className="font-bold text-sm text-stone-700">Historial de ventas</h2>
               </div>

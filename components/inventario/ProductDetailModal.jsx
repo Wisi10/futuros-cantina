@@ -314,7 +314,7 @@ export default function ProductDetailModal({ product, rate, onClose, onEdit, onA
               <ProductImage product={product} size={48} />
             </div>
             <div className="min-w-0">
-              <h2 className="text-lg font-bold text-stone-800 truncate">{product.name}</h2>
+              <h2 className="font-display text-xl font-semibold text-stone-800 truncate">{product.name}</h2>
               <div className="flex items-center gap-2 mt-0.5 text-[11px]">
                 <span className="bg-brand/10 text-brand px-1.5 py-0.5 rounded font-medium">{typeLabel}</span>
                 <span className="text-stone-500">{product.category || "Sin categoría"}</span>
@@ -393,7 +393,7 @@ export default function ProductDetailModal({ product, rate, onClose, onEdit, onA
 
               {/* Line chart ventas por día */}
               {chartData && (
-                <div className="bg-white border border-stone-200 rounded-xl p-4">
+                <div className="bg-white border border-stone-100 rounded-2xl p-4">
                   <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold mb-2">Ventas por día (últimos 30d)</p>
                   <div className="h-32">
                     <Line data={chartData} options={chartOptions} />
@@ -420,7 +420,7 @@ export default function ProductDetailModal({ product, rate, onClose, onEdit, onA
 
               {/* Ingredientes (si has_recipe) */}
               {product.has_recipe && stats?.recipeWithStock?.length > 0 && (
-                <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+                <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
                   <div className="px-4 py-2 bg-stone-50 border-b border-stone-100">
                     <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Ingredientes y disponibilidad</p>
                   </div>
@@ -507,7 +507,7 @@ function KpiCard({ label, value, hint, color = "stone" }) {
     red: "text-red-600",
   };
   return (
-    <div className="bg-white border border-stone-200 rounded-xl p-3">
+    <div className="bg-white border border-stone-100 rounded-2xl p-3">
       <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold">{label}</p>
       <p className={`text-lg font-extrabold mt-0.5 ${colorMap[color]}`}>{value}</p>
       {hint && <p className="text-[10px] text-stone-400 mt-0.5">{hint}</p>}
@@ -576,7 +576,7 @@ function SalesTab({ stats, product, formatStock }) {
       </div>
 
       {priceChartData && (
-        <div className="bg-white border border-stone-200 rounded-xl p-4">
+        <div className="bg-white border border-stone-100 rounded-2xl p-4">
           <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold mb-2">Evolución de precio de venta</p>
           <div className="h-32">
             <Line data={priceChartData} options={{
@@ -593,7 +593,7 @@ function SalesTab({ stats, product, formatStock }) {
 
       {/* Top clientes */}
       {stats.topClients?.length > 0 && (
-        <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+        <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
           <div className="px-4 py-2 bg-stone-50 border-b border-stone-100">
             <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Top clientes (365d)</p>
           </div>
@@ -621,7 +621,7 @@ function SalesTab({ stats, product, formatStock }) {
       )}
 
       {/* Historial de ventas */}
-      <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
         <div className="px-4 py-2 bg-stone-50 border-b border-stone-100">
           <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Historial (últimas {Math.min(stats.mySales.length, 50)} ventas)</p>
         </div>
@@ -690,7 +690,7 @@ function ComprasTab({ stats, product, formatStock, formatCostPerUnit }) {
       </div>
 
       {macChartData && (
-        <div className="bg-white border border-stone-200 rounded-xl p-4">
+        <div className="bg-white border border-stone-100 rounded-2xl p-4">
           <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold mb-2">Evolución del costo (MAC) — por {macUnit}</p>
           <div className="h-32">
             <Line data={macChartData} options={{
@@ -707,7 +707,7 @@ function ComprasTab({ stats, product, formatStock, formatCostPerUnit }) {
 
       {/* Stats por proveedor */}
       {stats.supplierStats?.length > 0 && (
-        <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+        <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
           <div className="px-4 py-2 bg-stone-50 border-b border-stone-100">
             <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Por proveedor (365d)</p>
           </div>
@@ -739,7 +739,7 @@ function ComprasTab({ stats, product, formatStock, formatCostPerUnit }) {
       )}
 
       {/* Historial restocks */}
-      <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
         <div className="px-4 py-2 bg-stone-50 border-b border-stone-100">
           <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Historial (últimas {Math.min(stats.myRestocks.length, 50)} entradas)</p>
         </div>
@@ -804,7 +804,7 @@ function RecetaTab({ stats, product, formatStock, formatCostPerUnit }) {
         ⓘ Con el stock actual de ingredientes, se pueden preparar <b>{minServings}</b> porciones de {product.name}.
       </div>
 
-      <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
         <div className="px-4 py-2 bg-stone-50 border-b border-stone-100">
           <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Ingredientes y aporte al costo</p>
         </div>
@@ -871,7 +871,7 @@ function UsadoEnTab({ stats, product, formatStock }) {
         <KpiCard label="Consumido estimado (365d)" value={`${totalConsumido.toFixed(2)} ${product.unit_label || ""}`} hint="qty × ventas por plato" />
       </div>
 
-      <div className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
         <div className="px-4 py-2 bg-stone-50 border-b border-stone-100">
           <p className="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Platos que usan este ingrediente</p>
         </div>

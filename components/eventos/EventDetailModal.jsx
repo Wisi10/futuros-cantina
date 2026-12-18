@@ -380,7 +380,7 @@ export default function EventDetailModal({
                       <button
                         key={p.id}
                         onClick={() => setSelectedProduct(p)}
-                        className="w-full text-left px-2 py-1.5 hover:bg-white rounded text-sm flex items-center justify-between"
+                        className="w-full text-left px-2 py-1.5 hover:bg-white rounded-lg text-sm flex items-center justify-between"
                       >
                         <span className="text-stone-700">{p.name}</span>
                         <span className="text-[11px] text-stone-400">{formatREF(p.price_ref)} · stock {p.stock_quantity ?? "—"}</span>
@@ -390,7 +390,7 @@ export default function EventDetailModal({
                 </>
               ) : (
                 <div className="space-y-2">
-                  <div className="bg-white border border-stone-200 rounded-lg p-2 flex items-center justify-between">
+                  <div className="bg-white border border-stone-100 rounded-2xl p-2 flex items-center justify-between">
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-stone-800 truncate">{selectedProduct.name}</p>
                       <p className="text-[11px] text-stone-400">{formatREF(selectedProduct.price_ref)}</p>
@@ -405,7 +405,7 @@ export default function EventDetailModal({
                       step="1"
                       value={extraQty}
                       onChange={(e) => setExtraQty(e.target.value)}
-                      className="w-20 border border-stone-300 rounded px-2 py-1 text-sm focus:outline-none focus:border-brand"
+                      className="w-20 border border-stone-300 rounded-lg px-2 py-1 text-sm focus:outline-none focus:border-brand"
                     />
                     <span className="text-xs text-stone-500">Subtotal: {formatREF(Number(selectedProduct.price_ref || 0) * Math.max(1, Number(extraQty) || 1))}</span>
                   </div>
@@ -789,7 +789,7 @@ export default function EventDetailModal({
           <div className="flex items-end justify-between">
             <span className="text-sm text-stone-500">Total a cantina</span>
             <div className="text-right">
-              <div className="text-2xl font-bold text-brand">{formatREF(owedRef)}</div>
+              <div className="font-display text-2xl font-semibold text-brand">{formatREF(owedRef)}</div>
               <div className="text-xs text-stone-500">{formatBs(owedRef, rate?.eur)}</div>
             </div>
           </div>

@@ -92,7 +92,7 @@ export default function MergeDuplicatesModal({ onClose, onMerged }) {
                       className="w-full px-3 py-2 flex items-center justify-between gap-2 hover:bg-stone-50 text-left"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono text-stone-500">{g.clients[0]?.phone || "(sin telefono)"}</span>
+                        <span className="text-xs tabular-nums text-stone-500">{g.clients[0]?.phone || "(sin telefono)"}</span>
                         <span className="text-sm font-medium text-stone-800">{g.clients[0]?.full_name}</span>
                       </div>
                       <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded font-medium">
@@ -147,7 +147,7 @@ export default function MergeDuplicatesModal({ onClose, onMerged }) {
                                   {willMerge && <span className="ml-2 text-[10px] uppercase tracking-wider text-red-600 font-bold">Fusionar</span>}
                                 </p>
                                 <p className="text-[11px] text-stone-500 mt-0.5">
-                                  ID: <span className="font-mono">{c.id}</span>
+                                  ID: <span className="tabular-nums">{c.id}</span>
                                   {c.cedula ? ` · CI ${c.cedula}` : ""}
                                   {c.email ? ` · ${c.email}` : ""}
                                 </p>

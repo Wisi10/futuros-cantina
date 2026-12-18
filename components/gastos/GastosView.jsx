@@ -376,7 +376,7 @@ export default function GastosView({ user, rate }) {
               <span className="font-bold">✓</span> Gasto cargado correctamente.
             </div>
           )}
-          <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-4">
+          <div className="bg-white border border-stone-100 rounded-2xl p-5 shadow-sm space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
               <div>
                 <label className="text-xs font-medium text-stone-500 mb-1 block">Tipo</label>
@@ -467,7 +467,7 @@ export default function GastosView({ user, rate }) {
 
         {/* Form */}
         {showForm && (
-          <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-4">
+          <div className="bg-white border border-stone-100 rounded-2xl p-5 shadow-sm space-y-4">
             <h3 className="text-sm font-bold text-stone-700 uppercase">
               {editing ? "Editar gasto" : "Registrar nuevo gasto"}
             </h3>
@@ -603,42 +603,42 @@ export default function GastosView({ user, rate }) {
           <div className="space-y-6">
             {/* KPI cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <div className="flex items-center justify-between mb-1">
                   <p className="text-xs text-stone-500 uppercase font-medium">Total Gastos</p>
                   <DollarSign size={14} className="text-red-400" />
                 </div>
-                <p className="text-2xl font-bold text-red-600">REF {periodTotals.totalRef.toFixed(2)}</p>
+                <p className="font-display text-2xl font-semibold text-red-600">REF {periodTotals.totalRef.toFixed(2)}</p>
                 <p className="text-xs text-stone-400 mt-0.5">
                   Bs. {periodTotals.totalBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <div className="flex items-center justify-between mb-1">
                   <p className="text-xs text-stone-500 uppercase font-medium">Promedio Diario</p>
                   <Calendar size={14} className="text-stone-400" />
                 </div>
-                <p className="text-2xl font-bold text-stone-700">REF {avgDaily.toFixed(2)}</p>
+                <p className="font-display text-2xl font-semibold text-stone-700">REF {avgDaily.toFixed(2)}</p>
                 <p className="text-xs text-stone-400 mt-0.5">{daysInPeriod} días en periodo</p>
               </div>
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <div className="flex items-center justify-between mb-1">
                   <p className="text-xs text-stone-500 uppercase font-medium">Gastos Fijos</p>
                   <span className="text-xs font-bold text-brand">
                     {periodTotals.totalRef > 0 ? ((typeSplit.fijo.total / periodTotals.totalRef) * 100).toFixed(0) : 0}%
                   </span>
                 </div>
-                <p className="text-2xl font-bold text-brand">REF {typeSplit.fijo.total.toFixed(2)}</p>
+                <p className="font-display text-2xl font-semibold text-brand">REF {typeSplit.fijo.total.toFixed(2)}</p>
                 <p className="text-xs text-stone-400 mt-0.5">{typeSplit.fijo.count} gastos</p>
               </div>
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <div className="flex items-center justify-between mb-1">
                   <p className="text-xs text-stone-500 uppercase font-medium">Gastos Variables</p>
                   <span className="text-xs font-bold text-stone-600">
                     {periodTotals.totalRef > 0 ? ((typeSplit.variable.total / periodTotals.totalRef) * 100).toFixed(0) : 0}%
                   </span>
                 </div>
-                <p className="text-2xl font-bold text-stone-600">REF {typeSplit.variable.total.toFixed(2)}</p>
+                <p className="font-display text-2xl font-semibold text-stone-600">REF {typeSplit.variable.total.toFixed(2)}</p>
                 <p className="text-xs text-stone-400 mt-0.5">{typeSplit.variable.count} gastos</p>
               </div>
             </div>
@@ -654,7 +654,7 @@ export default function GastosView({ user, rate }) {
                   const up = c.change > 0;
                   const dn = c.change < 0;
                   return (
-                    <div key={i} className="bg-white rounded-lg border border-stone-200 p-4">
+                    <div key={i} className="bg-white rounded-2xl border border-stone-100 p-4">
                       <div className="flex items-center justify-between mb-1">
                         <p className="text-xs text-stone-500 uppercase font-medium">{c.label}</p>
                         <p className="text-xs text-stone-400 capitalize">{c.sub}</p>
@@ -683,7 +683,7 @@ export default function GastosView({ user, rate }) {
 
             {/* Comparativa periodos simples */}
             {period !== "custom" && period !== "month" && (
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div>
                     <p className="text-xs text-stone-500 uppercase font-medium mb-1">Comparación de Periodo</p>
@@ -711,7 +711,7 @@ export default function GastosView({ user, rate }) {
 
             {/* Breakdown */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <h3 className="text-sm font-bold text-stone-700 mb-3 flex items-center gap-2">
                   <Tag size={14} className="text-stone-400" /> Por Categoría
                 </h3>
@@ -738,7 +738,7 @@ export default function GastosView({ user, rate }) {
                   </div>
                 ) : <p className="text-sm text-stone-400">Sin datos</p>}
               </div>
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <h3 className="text-sm font-bold text-stone-700 mb-3 flex items-center gap-2">
                   <CreditCard size={14} className="text-stone-400" /> Por Método de Pago
                 </h3>
@@ -766,7 +766,7 @@ export default function GastosView({ user, rate }) {
             </div>
 
             {/* Distribución por tipo */}
-            <div className="bg-white rounded-lg border border-stone-200 p-4">
+            <div className="bg-white rounded-2xl border border-stone-100 p-4">
               <h3 className="text-sm font-bold text-stone-700 mb-3">Distribución por Tipo</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-brand-cream-light rounded-lg p-4 border border-brand-cream">
@@ -804,7 +804,7 @@ export default function GastosView({ user, rate }) {
 
             {/* Top gastos */}
             {filterCategory !== "all" && filtered.length > 0 && (
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <h3 className="text-sm font-bold text-stone-700 mb-3 flex items-center gap-2">
                   <ArrowUpRight size={14} className="text-red-400" />
                   Todos los gastos · {filterCategory}
@@ -838,7 +838,7 @@ export default function GastosView({ user, rate }) {
                   {expensesByCategory.map((g) => {
                     const overflow = g.items.length - 5;
                     return (
-                      <div key={g.category} className="bg-white rounded-lg border border-stone-200 p-3 flex flex-col">
+                      <div key={g.category} className="bg-white rounded-2xl border border-stone-100 p-3 flex flex-col">
                         <div className="flex items-baseline justify-between mb-2 pb-2 border-b border-stone-100">
                           <h4 className="text-sm font-bold text-stone-800 truncate">{g.category}</h4>
                           <div className="text-right shrink-0 ml-2">
@@ -872,7 +872,7 @@ export default function GastosView({ user, rate }) {
 
             {/* Tendencia mensual */}
             {period === "year" && monthlyTrend.length > 0 && (
-              <div className="bg-white rounded-lg border border-stone-200 p-4">
+              <div className="bg-white rounded-2xl border border-stone-100 p-4">
                 <h3 className="text-sm font-bold text-stone-700 mb-4 flex items-center gap-2">
                   <BarChart3 size={14} className="text-stone-400" /> Tendencia Mensual {start.getFullYear()}
                 </h3>
@@ -898,7 +898,7 @@ export default function GastosView({ user, rate }) {
 
         {/* ═════ LIST ═════ */}
         {viewMode === "list" && !loading && (
-          <div className="bg-white rounded-lg border border-stone-200 overflow-hidden">
+          <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
             {filtered.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -950,10 +950,10 @@ export default function GastosView({ user, rate }) {
                             {isAdmin && (
                               <td className="px-4 py-3 text-center">
                                 <div className="flex items-center justify-center gap-1">
-                                  <button onClick={() => startEdit(e)} className="p-1 text-stone-400 hover:text-brand hover:bg-brand-cream-light rounded" title="Editar">
+                                  <button onClick={() => startEdit(e)} className="p-1 text-stone-400 hover:text-brand hover:bg-brand-cream-light rounded-lg" title="Editar">
                                     <Edit3 size={14} />
                                   </button>
-                                  <button onClick={() => setConfirmDelete(e.id)} className="p-1 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded" title="Eliminar">
+                                  <button onClick={() => setConfirmDelete(e.id)} className="p-1 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Eliminar">
                                     <Trash2 size={14} />
                                   </button>
                                 </div>
@@ -966,10 +966,10 @@ export default function GastosView({ user, rate }) {
                                 <div className="flex items-center justify-between">
                                   <span className="text-sm text-red-700 font-medium">¿Eliminar este gasto?</span>
                                   <div className="flex gap-2">
-                                    <button onClick={() => setConfirmDelete(null)} className="px-3 py-1 bg-stone-200 hover:bg-stone-300 rounded text-xs font-medium">
+                                    <button onClick={() => setConfirmDelete(null)} className="px-3 py-1 bg-stone-200 hover:bg-stone-300 rounded-lg text-xs font-medium">
                                       Cancelar
                                     </button>
-                                    <button onClick={() => handleDelete(e.id)} className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-medium">
+                                    <button onClick={() => handleDelete(e.id)} className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-medium">
                                       Confirmar
                                     </button>
                                   </div>
@@ -1006,7 +1006,7 @@ export default function GastosView({ user, rate }) {
                       {group.items.length} gasto{group.items.length !== 1 ? "s" : ""} · Total <span className="font-bold text-red-600">REF {group.total.toFixed(2)}</span>
                     </p>
                   </div>
-                  <button onClick={() => setCategoryModal(null)} className="p-1 hover:bg-stone-100 rounded">
+                  <button onClick={() => setCategoryModal(null)} className="p-1 hover:bg-stone-100 rounded-lg">
                     <X size={18} className="text-stone-400" />
                   </button>
                 </div>

@@ -4,7 +4,7 @@ import { ProductImage } from "@/lib/utils";
 export default function RewardTimelineChart({ rewards, clientPoints = null }) {
   if (!rewards || rewards.length === 0) {
     return (
-      <div className="bg-stone-50 border border-dashed border-stone-300 rounded-xl p-6 text-center">
+      <div className="bg-stone-50 border border-stone-200 rounded-2xl p-6 text-center">
         <p className="text-sm text-stone-500 font-medium">Sin premios configurados</p>
         <p className="text-xs text-stone-400 mt-1">Marca un producto como canjeable para verlo en la linea</p>
       </div>
@@ -17,7 +17,7 @@ export default function RewardTimelineChart({ rewards, clientPoints = null }) {
   const total = sorted.length;
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4 md:p-6">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4 md:p-6">
       <p className="text-[10px] uppercase tracking-wider text-stone-500 font-medium mb-4">
         Linea de premios
       </p>

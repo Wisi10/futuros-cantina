@@ -303,7 +303,7 @@ export default function DeudoresView({ user, rate, onNavigateToVender }) {
           <ArrowLeft size={12} /> Volver a deudores
         </button>
 
-        <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-4">
+        <div className="bg-white border border-stone-100 rounded-2xl p-4 space-y-4">
           <div className="bg-stone-50 rounded-lg p-3">
             <p className="font-bold text-sm text-stone-800">{g.name || "(sin nombre)"}</p>
             <p className="text-xs text-stone-500 mt-1">
@@ -329,9 +329,9 @@ export default function DeudoresView({ user, rate, onNavigateToVender }) {
             {!isCredit && (
               <div className="flex gap-1.5 mt-1.5">
                 <button onClick={() => setPayAmount((maxAmount / 2).toFixed(2))}
-                  className="text-[11px] px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded text-stone-600">50%</button>
+                  className="text-[11px] px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-600">50%</button>
                 <button onClick={() => setPayAmount(maxAmount.toFixed(2))}
-                  className="text-[11px] px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded text-stone-600">Todo</button>
+                  className="text-[11px] px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-600">Todo</button>
               </div>
             )}
           </div>
@@ -399,7 +399,7 @@ export default function DeudoresView({ user, rate, onNavigateToVender }) {
       </div>
 
       {/* Filtros */}
-      <div className="bg-white border border-stone-200 rounded-xl p-3 flex gap-2 flex-wrap items-center">
+      <div className="bg-white border border-stone-100 rounded-2xl p-3 flex gap-2 flex-wrap items-center">
         <div className="relative flex-1 min-w-[180px]">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
           <input
@@ -421,12 +421,12 @@ export default function DeudoresView({ user, rate, onNavigateToVender }) {
       {/* Lista de deudores */}
       <div className="space-y-2">
         {loading ? (
-          <div className="bg-white border border-stone-200 rounded-xl py-12 text-center">
+          <div className="bg-white border border-stone-100 rounded-2xl py-12 text-center">
             <Loader2 size={20} className="inline-block animate-spin text-stone-400" />
             <p className="text-xs text-stone-400 mt-2">Cargando deudores...</p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="bg-white border border-stone-200 rounded-xl py-12 text-center">
+          <div className="bg-white border border-stone-100 rounded-2xl py-12 text-center">
             <AlertCircle size={24} className="inline-block text-stone-300 mb-2" />
             <p className="text-sm text-stone-500">{debtors.length === 0 ? "No hay deudores pendientes" : "Sin resultados con estos filtros"}</p>
           </div>
@@ -570,7 +570,7 @@ function KpiCard({ label, value, tone = "default" }) {
     tone === "muted" ? "text-stone-400" :
                        "text-stone-800";
   return (
-    <div className="bg-white border border-stone-200 rounded-xl p-3">
+    <div className="bg-white border border-stone-100 rounded-2xl p-3">
       <p className="text-[10px] uppercase tracking-wider text-stone-500">{label}</p>
       <p className={`text-xl font-bold ${cls}`}>{value}</p>
     </div>

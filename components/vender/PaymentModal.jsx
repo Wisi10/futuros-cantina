@@ -382,7 +382,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
         <button onClick={onBack} disabled={processing} className="p-2 rounded-lg hover:bg-stone-100 text-stone-500 disabled:opacity-30">
           <ArrowLeft size={20} />
         </button>
-        <h2 className="font-bold text-lg text-stone-800">Metodo de pago</h2>
+        <h2 className="font-display font-semibold text-xl text-stone-800">Método de pago</h2>
         <div className="ml-auto flex items-center gap-2">
           {!showDatePicker ? (
             <button
@@ -413,7 +413,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                 Hoy
               </button>
               <button onClick={() => setShowDatePicker(false)}
-                className="px-1.5 text-stone-500 hover:bg-amber-100 rounded">
+                className="px-1.5 text-stone-500 hover:bg-amber-100 rounded-lg">
                 ✓
               </button>
             </div>
@@ -451,7 +451,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
             </div>
           ) : !loyaltyPickerOpen ? (
             <button onClick={() => setLoyaltyPickerOpen(true)} disabled={processing}
-              className="w-full py-2.5 rounded-lg border-2 border-dashed border-stone-300 text-stone-500 text-sm font-medium hover:border-brand hover:text-brand transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+              className="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-sm font-medium hover:text-brand transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
               <User size={14} /> Agregar cliente para puntos
             </button>
           ) : (
@@ -488,7 +488,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
 
       <div className="flex-1 overflow-auto p-4 max-w-lg mx-auto w-full">
         {/* Order summary */}
-        <div className="bg-white rounded-xl border border-stone-200 p-4 mb-4">
+        <div className="bg-white rounded-2xl border border-stone-100 p-4 mb-4">
           <p className="text-xs text-stone-500 font-medium mb-2">Resumen de venta</p>
           <div className="space-y-1 mb-3">
             {cart.map((item) => (
@@ -522,7 +522,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
             )}
             <div className="flex justify-between items-baseline">
               <span className="text-sm text-stone-500">Total</span>
-              <span className="text-2xl font-bold text-brand">${totalRef.toFixed(2)}</span>
+              <span className="font-display text-2xl font-semibold text-brand">${totalRef.toFixed(2)}</span>
             </div>
             {hasTasa && (
               <div className="text-right">
@@ -577,19 +577,19 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
           <button onClick={switchToCredit} disabled={processing}
             className={`flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
               isCredit ? "bg-brand text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-            }`}>Credito</button>
+            }`}>Crédito</button>
           {/* Manager+: gerente/admin/owner pueden registrar cortesia (CLAUDE.md requirement). */}
           {["admin", "owner", "gerente"].includes(userRole) && (
             <button onClick={switchToCortesia} disabled={processing}
               className={`flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
                 isCortesia ? "bg-gold text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-              }`}>Cortesia</button>
+              }`}>Cortesía</button>
           )}
         </div>
 
         {/* MIXED payments builder */}
         {isMixed && (
-          <div className="bg-white rounded-xl border border-stone-200 p-4 mb-4 space-y-3">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4 mb-4 space-y-3">
             {/* Restante / overpay summary */}
             <div className="bg-stone-50 rounded-lg p-3">
               <div className="flex justify-between text-xs">
@@ -710,7 +710,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                   {payments.map((p) => {
                     const m = MIXED_METHODS.find((x) => x.id === p.method);
                     return (
-                      <div key={p.tmpId} className="flex items-center gap-2 px-2 py-1.5 bg-stone-50 rounded">
+                      <div key={p.tmpId} className="flex items-center gap-2 px-2 py-1.5 bg-stone-50 rounded-lg">
                         <span className="text-base">{m?.icon}</span>
                         <span className="text-sm text-stone-700 flex-1">
                           {m?.label || p.method}
@@ -719,7 +719,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                         <span className="text-sm font-bold text-stone-800">${Number(p.amount_ref).toFixed(2)}</span>
                         <button
                           onClick={() => removePayment(p.tmpId)}
-                          className="text-stone-400 hover:text-red-500 hover:bg-red-50 active:bg-red-100 rounded min-w-[40px] min-h-[40px] flex items-center justify-center"
+                          className="text-stone-400 hover:text-red-500 hover:bg-red-50 active:bg-red-100 rounded-lg min-w-[40px] min-h-[40px] flex items-center justify-center"
                           aria-label="Eliminar pago"
                         >
                           <Trash2 size={16} />
@@ -796,7 +796,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
           const available = limit - debt;
           const exceedsLimit = selectedClient?.id && limit > 0 && totalRef > available + 0.01;
           return (
-          <div className="bg-white rounded-xl border border-stone-200 p-4 mb-4 space-y-3">
+          <div className="bg-white rounded-2xl border border-stone-100 p-4 mb-4 space-y-3">
             <p className="text-xs font-medium text-stone-500">Cliente para el crédito</p>
             {isPreSelectedFromHeader ? (
               // Cliente ya asociado en el header — vista compacta + cambiar
@@ -805,7 +805,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                   <p className="text-sm font-medium text-brand truncate">{(selectedClient.full_name || "?").trim().replace(/\s+/g, " ")}</p>
                   {selectedClient.cedula && <p className="text-xs text-stone-500">CI: {selectedClient.cedula}</p>}
                 </div>
-                <button onClick={() => { setSelectedClient(null); setClientSearch(""); }} className="text-xs text-stone-500 hover:text-stone-700 px-2 py-1 rounded hover:bg-stone-100">Cambiar</button>
+                <button onClick={() => { setSelectedClient(null); setClientSearch(""); }} className="text-xs text-stone-500 hover:text-stone-700 px-2 py-1 rounded-lg hover:bg-stone-100">Cambiar</button>
               </div>
             ) : !useManualClient ? (
               <>

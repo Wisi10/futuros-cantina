@@ -83,7 +83,7 @@ export default function StockAdjustModal({ product, user, onClose, onSaved }) {
       <div className="bg-white rounded-xl w-full max-w-md shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between">
           <h3 className="font-bold text-sm flex items-center gap-1.5">Ajuste manual — <ProductImage product={product} size={20} /> {product.name}</h3>
-          <button onClick={onClose} className="p-1 hover:bg-stone-200 rounded"><X size={16} /></button>
+          <button onClick={onClose} className="p-1 hover:bg-stone-200 rounded-lg"><X size={16} /></button>
         </div>
         <div className="p-4 space-y-3">
           <div className="bg-stone-50 rounded-lg p-3 text-sm">
@@ -138,11 +138,11 @@ export default function StockAdjustModal({ product, user, onClose, onSaved }) {
         </div>
         <div className="px-4 py-3 border-t border-stone-200 flex gap-2">
           <div className="flex-1" />
-          <button onClick={onClose} className="px-4 py-2 bg-stone-200 hover:bg-stone-300 rounded text-sm">Cancelar</button>
+          <button onClick={onClose} className="px-4 py-2 bg-stone-200 hover:bg-stone-300 rounded-lg text-sm">Cancelar</button>
           <button
             onClick={handleSave}
             disabled={saving || !qtyNum || !reason || newStock < 0}
-            className="px-4 py-2 bg-brand text-white rounded text-sm font-medium disabled:opacity-50 flex items-center gap-1"
+            className="px-4 py-2 bg-brand text-white rounded-lg text-sm font-medium disabled:opacity-50 flex items-center gap-1"
           >
             {saving ? "..." : <><Save size={14} /> Guardar</>}
           </button>

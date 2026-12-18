@@ -237,7 +237,7 @@ export default function ConfigView({ user, rate, onRateUpdated }) {
 
   return (
     <div className="h-full overflow-auto p-4 md:p-6">
-      <h1 className="font-bold text-brand text-lg flex items-center gap-2 mb-4">
+      <h1 className="font-display font-semibold text-brand text-xl flex items-center gap-2 mb-4">
         <Settings size={20} /> Configuración
       </h1>
 
@@ -269,7 +269,7 @@ export default function ConfigView({ user, rate, onRateUpdated }) {
         <div className="flex-1 min-w-0 space-y-4">
       <div style={{ display: section === "tasa" ? undefined : "none" }}>
       {/* Rate Section */}
-      <div className="bg-white rounded-xl border border-stone-200 p-4">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4">
         <h2 className="font-bold text-sm text-stone-700 mb-3 flex items-center gap-2">
           <RefreshCw size={14} /> Tasa del día
         </h2>
@@ -304,7 +304,7 @@ export default function ConfigView({ user, rate, onRateUpdated }) {
             <p className="text-xs text-stone-500 flex items-center gap-1 mb-1"><History size={10} /> Ultimas 7</p>
             <div className="space-y-1">
               {rateHistory.map((r) => (
-                <div key={r.id} className="flex justify-between text-xs bg-stone-50 rounded px-2 py-1">
+                <div key={r.id} className="flex justify-between text-xs bg-stone-50 rounded-lg px-2 py-1">
                   <span>REF {Number(r.eur_rate).toFixed(2)} · USD {Number(r.usd_rate).toFixed(2)}</span>
                   <span className="text-stone-400">
                     {r.updated_by_name && `${r.updated_by_name} · `}
@@ -336,7 +336,7 @@ export default function ConfigView({ user, rate, onRateUpdated }) {
 
       <div style={{ display: section === "stock" ? undefined : "none" }}>
       {/* Stock Threshold Section */}
-      <div className="bg-white rounded-xl border border-stone-200 p-4">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4">
         <h2 className="font-bold text-sm text-stone-700 mb-2 flex items-center gap-2">
           <Package size={14} /> Umbral stock bajo
         </h2>
@@ -369,7 +369,7 @@ export default function ConfigView({ user, rate, onRateUpdated }) {
       </div>
 
       <div style={{ display: section === "impuestos" ? undefined : "none" }}>
-      <div className="bg-white rounded-xl border border-stone-200 p-4 space-y-4">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4 space-y-4">
         <div>
           <h2 className="font-bold text-sm text-stone-700 mb-1 flex items-center gap-2">
             <Receipt size={14} /> Impuestos
@@ -429,7 +429,7 @@ export default function ConfigView({ user, rate, onRateUpdated }) {
 
       <div style={{ display: section === "productos" ? undefined : "none" }}>
       {/* Products Section */}
-      <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
         <div className="px-4 py-3 border-b border-stone-100 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="font-bold text-sm text-stone-700">Productos</h2>
@@ -617,7 +617,7 @@ function EditProductModal({ product, onClose, onSave }) {
       <div className="bg-white rounded-xl w-full max-w-md shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between">
           <h3 className="font-bold text-sm">Editar — {product.name}</h3>
-          <button onClick={onClose} className="p-1 hover:bg-stone-200 rounded"><X size={16} /></button>
+          <button onClick={onClose} className="p-1 hover:bg-stone-200 rounded-lg"><X size={16} /></button>
         </div>
         <div className="p-4 space-y-3">
           <div>
@@ -739,9 +739,9 @@ function EditProductModal({ product, onClose, onSave }) {
         </div>
         <div className="px-4 py-3 border-t border-stone-200 flex gap-2">
           <div className="flex-1" />
-          <button onClick={onClose} className="px-4 py-2 bg-stone-200 hover:bg-stone-300 rounded text-sm">Cancelar</button>
+          <button onClick={onClose} className="px-4 py-2 bg-stone-200 hover:bg-stone-300 rounded-lg text-sm">Cancelar</button>
           <button onClick={handleSave} disabled={saving}
-            className="px-4 py-2 bg-brand text-white rounded text-sm font-medium disabled:opacity-50 flex items-center gap-1">
+            className="px-4 py-2 bg-brand text-white rounded-lg text-sm font-medium disabled:opacity-50 flex items-center gap-1">
             {saving ? "..." : <><Save size={14} /> Guardar</>}
           </button>
         </div>

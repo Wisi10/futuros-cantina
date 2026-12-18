@@ -107,7 +107,7 @@ export default function SuppliersEditor() {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+    <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
       <div className="px-4 py-3 border-b border-stone-100 flex items-center justify-between">
         <div>
           <h2 className="font-bold text-sm text-stone-700 flex items-center gap-2">
@@ -216,14 +216,14 @@ export default function SuppliersEditor() {
                           type="text"
                           value={editForm.name}
                           onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                          className="w-full border border-stone-300 rounded px-2 py-1 text-sm focus:border-brand focus:outline-none"
+                          className="w-full border border-stone-300 rounded-lg px-2 py-1 text-sm focus:border-brand focus:outline-none"
                         />
                       </td>
                       <td className="px-3 py-2">
                         <select
                           value={editForm.default_payment_method}
                           onChange={(e) => setEditForm({ ...editForm, default_payment_method: e.target.value })}
-                          className="w-full border border-stone-300 rounded px-2 py-1 text-sm focus:border-brand focus:outline-none bg-white"
+                          className="w-full border border-stone-300 rounded-lg px-2 py-1 text-sm focus:border-brand focus:outline-none bg-white"
                         >
                           {PAYMENT_METHODS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
                         </select>
@@ -234,7 +234,7 @@ export default function SuppliersEditor() {
                           value={editForm.contact_phone}
                           onChange={(e) => setEditForm({ ...editForm, contact_phone: e.target.value })}
                           placeholder="+58 …"
-                          className="w-full border border-stone-300 rounded px-2 py-1 text-sm focus:border-brand focus:outline-none"
+                          className="w-full border border-stone-300 rounded-lg px-2 py-1 text-sm focus:border-brand focus:outline-none"
                         />
                       </td>
                       <td className="px-3 py-2 text-right text-xs text-stone-400">{st.restocks_count}</td>
@@ -243,7 +243,7 @@ export default function SuppliersEditor() {
                       <td className="px-3 py-2 text-right">
                         <div className="flex gap-1 justify-end">
                           <button onClick={cancelEdit} className="p-1 text-stone-400 hover:text-stone-600"><X size={14} /></button>
-                          <button onClick={saveEdit} disabled={saving} className="p-1 text-green-600 hover:bg-green-50 rounded">
+                          <button onClick={saveEdit} disabled={saving} className="p-1 text-green-600 hover:bg-green-50 rounded-lg">
                             {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
                           </button>
                         </div>

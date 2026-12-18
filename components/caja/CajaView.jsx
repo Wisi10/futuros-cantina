@@ -171,7 +171,7 @@ export default function CajaView({ user, rate }) {
     <div className="flex-1 overflow-auto p-4 space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-stone-800">
+        <h2 className="font-display text-xl font-semibold text-stone-800">
           {isAdmin
             ? (isToday ? "Caja del día" : `Caja — ${selectedDate}`)
             : "Historial del día"}
@@ -246,7 +246,7 @@ export default function CajaView({ user, rate }) {
 
           {/* Flujo de caja — visible para todos (staff necesita saber cash en gaveta, vueltos, etc) */}
           {salePayments.length > 0 && (
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
               <div className="px-4 py-3 border-b border-stone-100">
                 <h3 className="text-sm font-bold text-stone-700 flex items-center gap-2">
                   <Wallet size={16} /> Flujo de caja
@@ -339,7 +339,7 @@ export default function CajaView({ user, rate }) {
           <>
           {/* Payment method breakdown */}
           {Object.keys(methodBreakdown).length > 0 && (
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
               <div className="px-4 py-3 border-b border-stone-100">
                 <h3 className="text-sm font-bold text-stone-700">Desglose por metodo de pago</h3>
               </div>
@@ -423,7 +423,7 @@ export default function CajaView({ user, rate }) {
             if (directList.length === 0 && recipeList.length === 0) return null;
 
             return (
-              <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+              <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
                 <button
                   onClick={() => setShowInventoryCheck(!showInventoryCheck)}
                   className="w-full px-4 py-3 border-b border-stone-100 flex items-center justify-between hover:bg-stone-50 transition-colors"
@@ -445,7 +445,7 @@ export default function CajaView({ user, rate }) {
                     </p>
 
                     {directList.length > 0 && (
-                      <div className="bg-white rounded-lg border border-stone-200 overflow-hidden">
+                      <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
                         <p className="px-3 py-2 text-[10px] uppercase tracking-wider font-bold text-stone-500 bg-stone-50 border-b border-stone-200">Productos directos</p>
                         <table className="w-full text-xs">
                           <thead>
@@ -471,7 +471,7 @@ export default function CajaView({ user, rate }) {
                     )}
 
                     {ingredientList.length > 0 && (
-                      <div className="bg-white rounded-lg border border-stone-200 overflow-hidden">
+                      <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
                         <p className="px-3 py-2 text-[10px] uppercase tracking-wider font-bold text-stone-500 bg-stone-50 border-b border-stone-200">Ingredientes consumidos (via recetas)</p>
                         <table className="w-full text-xs">
                           <thead>
@@ -504,7 +504,7 @@ export default function CajaView({ user, rate }) {
           )}
 
           {/* Recent sales */}
-          <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+          <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
             <div className="px-4 py-3 border-b border-stone-100">
               <h3 className="text-sm font-bold text-stone-700">
                 {isToday ? "Ventas de hoy" : "Ventas del dia"} ({sales.length})
@@ -568,7 +568,7 @@ export default function CajaView({ user, rate }) {
 
 function KPICard({ icon, label, value, sub, color }) {
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-3">
+    <div className="bg-white rounded-2xl border border-stone-100 p-3">
       <div className="flex items-center gap-1.5 mb-1.5">
         <div className="text-stone-400">{icon}</div>
         <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium">{label}</span>

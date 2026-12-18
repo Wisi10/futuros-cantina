@@ -374,7 +374,7 @@ export default function CostosView({ user }) {
     <div className="h-full flex flex-col overflow-hidden">
       <div className="px-6 pt-6 pb-3 shrink-0">
         <div className="flex items-center justify-between gap-3 mb-4">
-          <h1 className="font-bold text-brand text-lg flex items-center gap-2">
+          <h1 className="font-display font-semibold text-brand text-xl flex items-center gap-2">
             <TrendingUp size={20} /> Costos y margenes
           </h1>
           <button
@@ -625,7 +625,7 @@ function Resumen({ productosWithMargin, materiaPrima, variationByProduct, suppli
       </div>
 
       {/* Chart proveedores */}
-      <div className="bg-white rounded-xl border border-stone-200 p-4">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-bold text-stone-700 flex items-center gap-2">
             <BarChart3 size={14} /> Gasto por proveedor — 90d
@@ -651,9 +651,9 @@ function Resumen({ productosWithMargin, materiaPrima, variationByProduct, suppli
 
 function KpiCard({ label, value, sub, color }) {
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <p className="text-[10px] uppercase tracking-wider text-stone-400 font-medium mb-1">{label}</p>
-      <p className={`text-2xl font-extrabold ${color || "text-stone-700"}`}>{value}</p>
+      <p className={`font-display text-2xl font-semibold ${color || "text-stone-700"}`}>{value}</p>
       <p className="text-[10px] text-stone-400 mt-1">{sub}</p>
     </div>
   );
@@ -661,7 +661,7 @@ function KpiCard({ label, value, sub, color }) {
 
 function RankingCard({ title, icon, items, renderItem, emptyText }) {
   return (
-    <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+    <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
       <div className="px-4 py-3 border-b border-stone-100 flex items-center gap-2">
         {icon}
         <h3 className="text-xs font-bold text-stone-700 uppercase tracking-wider">{title}</h3>
@@ -672,7 +672,7 @@ function RankingCard({ title, icon, items, renderItem, emptyText }) {
         <div className="divide-y divide-stone-100">
           {items.map((it, i) => (
             <div key={it.id || i} className="px-4 py-2 flex items-center gap-3 text-xs">
-              <span className="text-stone-300 font-mono w-4">{i + 1}</span>
+              <span className="text-stone-300 tabular-nums w-4">{i + 1}</span>
               {renderItem(it)}
             </div>
           ))}
@@ -763,7 +763,7 @@ function ProductosLista({ productos, categorias }) {
           {sorted.map((p) => {
             const expanded = expandedProduct === p.id;
             return (
-              <div key={p.id} className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+              <div key={p.id} className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
                 <button
                   onClick={() => setExpandedProduct(expanded ? null : p.id)}
                   className="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-stone-50 transition-colors"
@@ -893,7 +893,7 @@ function MateriaLista({ items, priceHistoryByProduct, replacementCostByProduct, 
         </select>
       </div>
 
-      <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-stone-50 text-stone-500 text-xs uppercase tracking-wider">
@@ -993,7 +993,7 @@ function ProveedorLista({ supplierData }) {
   const total = supplierData.reduce((s, [, d]) => s + d.total, 0);
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+    <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
       <div className="px-4 py-3 border-b border-stone-100 flex items-center justify-between">
         <h3 className="text-sm font-bold text-stone-700 flex items-center gap-2">
           <Truck size={16} className="text-stone-500" /> Compras por proveedor — 90d
@@ -1207,7 +1207,7 @@ function EvolucionMAC({ movementsYear, materiaPrima }) {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl border border-stone-200 p-4">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4">
         <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
           <h3 className="text-sm font-bold text-stone-700">
             Evolución MAC mes a mes — 12 meses
@@ -1228,7 +1228,7 @@ function EvolucionMAC({ movementsYear, materiaPrima }) {
         )}
       </div>
 
-      <div className="bg-white rounded-xl border border-stone-200 p-4">
+      <div className="bg-white rounded-2xl border border-stone-100 p-4">
         <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
           <h4 className="text-xs font-bold uppercase tracking-wider text-stone-600">
             Productos disponibles

@@ -112,7 +112,7 @@ export default function GlobalClientSearch() {
         </div>
 
         {showDropdown && (loading || results.length > 0 || query.length >= 2) && (
-          <div className="absolute right-0 left-0 mt-1 bg-white border border-stone-200 rounded-lg shadow-lg z-50 max-h-80 overflow-y-auto">
+          <div className="absolute right-0 left-0 mt-1 bg-white border border-stone-100 rounded-2xl shadow-lg z-50 max-h-80 overflow-y-auto">
             {loading ? (
               <p className="text-xs text-stone-400 animate-pulse text-center py-3">Buscando...</p>
             ) : results.length === 0 ? (

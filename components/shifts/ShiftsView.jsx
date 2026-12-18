@@ -82,7 +82,7 @@ export default function ShiftsView({ user }) {
             const isExpanded = expanded === s.id;
             const salesTotal = isExpanded ? expandedSales.reduce((sum, v) => sum + parseFloat(v.total_ref || 0), 0) : null;
             return (
-              <div key={s.id} className="bg-white border border-stone-200 rounded-xl overflow-hidden">
+              <div key={s.id} className="bg-white border border-stone-100 rounded-2xl overflow-hidden">
                 <button onClick={() => toggleExpand(s.id)} className="w-full px-4 py-3 flex items-center justify-between hover:bg-stone-50 transition-colors">
                   <div className="flex items-center gap-3 text-left">
                     <span className={`w-2 h-2 rounded-full shrink-0 ${s.status === "open" ? "bg-ok" : "bg-stone-300"}`} />

@@ -59,7 +59,7 @@ export default function CierreComparison({ from, to }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4 mb-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4 mb-4">
       <div className="flex items-center justify-between gap-2 mb-3">
         <div>
           <h3 className="text-sm font-bold text-stone-800">Cierre reportado vs sistema</h3>

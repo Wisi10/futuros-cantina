@@ -234,7 +234,7 @@ export default function RecipeEditor({ product, user, onClose, onSaved }) {
                                     value={i.quantity}
                                     onChange={(e) => updateRow(i.key, { quantity: e.target.value })}
                                     disabled={!isAdmin}
-                                    className="w-14 border border-stone-200 rounded px-1.5 py-1 text-right text-xs focus:outline-none focus:border-brand"
+                                    className="w-14 border border-stone-200 rounded-lg px-1.5 py-1 text-right text-xs focus:outline-none focus:border-brand"
                                   />
                                 </td>
                                 <td className="px-3 py-2">
@@ -242,7 +242,7 @@ export default function RecipeEditor({ product, user, onClose, onSaved }) {
                                     value={i.unit}
                                     onChange={(e) => updateRow(i.key, { unit: e.target.value })}
                                     disabled={!isAdmin}
-                                    className={`w-full border rounded px-1.5 py-1 text-xs bg-white ${incompatible ? "border-red-300" : "border-stone-200"}`}
+                                    className={`w-full border rounded-lg px-1.5 py-1 text-xs bg-white ${incompatible ? "border-red-300" : "border-stone-200"}`}
                                   >
                                     {unitOpts.map((u) => <option key={u} value={u}>{u}</option>)}
                                   </select>
@@ -304,7 +304,7 @@ export default function RecipeEditor({ product, user, onClose, onSaved }) {
                                 <button
                                   key={p.id}
                                   onClick={() => addIngredient(p)}
-                                  className="w-full text-left px-2 py-1.5 hover:bg-white rounded text-sm text-stone-700 flex items-center justify-between"
+                                  className="w-full text-left px-2 py-1.5 hover:bg-white rounded-lg text-sm text-stone-700 flex items-center justify-between"
                                 >
                                   <span>{p.name}</span>
                                   <span className="text-[10px] text-stone-400">

@@ -105,7 +105,7 @@ export default function DescuentosCantinaEditor({ user }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-bold text-sm text-stone-700 flex items-center gap-2">
           <Percent size={14} /> Descuentos cantina
@@ -201,7 +201,7 @@ export default function DescuentosCantinaEditor({ user }) {
                     <button
                       onClick={saveEdit}
                       disabled={isSaving}
-                      className="p-1.5 text-green-600 hover:bg-green-50 rounded"
+                      className="p-1.5 text-green-600 hover:bg-green-50 rounded-lg"
                       title="Guardar"
                     >
                       {isSaving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
@@ -209,7 +209,7 @@ export default function DescuentosCantinaEditor({ user }) {
                     <button
                       onClick={() => setEditingId(null)}
                       disabled={isSaving}
-                      className="p-1.5 text-stone-500 hover:bg-stone-100 rounded"
+                      className="p-1.5 text-stone-500 hover:bg-stone-100 rounded-lg"
                       title="Cancelar"
                     >
                       <X size={14} />
@@ -240,7 +240,7 @@ export default function DescuentosCantinaEditor({ user }) {
                         <button
                           onClick={() => startEdit(d)}
                           disabled={isSaving}
-                          className="p-1.5 text-stone-500 hover:bg-stone-100 rounded"
+                          className="p-1.5 text-stone-500 hover:bg-stone-100 rounded-lg"
                           title="Editar"
                         >
                           <Edit2 size={12} />
@@ -248,7 +248,7 @@ export default function DescuentosCantinaEditor({ user }) {
                         <button
                           onClick={() => handleDelete(d)}
                           disabled={isSaving}
-                          className="p-1.5 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded"
+                          className="p-1.5 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
                           title="Eliminar (soft)"
                         >
                           <Trash2 size={12} />

@@ -281,7 +281,7 @@ export default function InventarioView({ user, rate }) {
       {/* Header */}
       <div className="px-6 pt-6 pb-3 shrink-0">
         <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-          <h1 className="font-bold text-brand text-lg flex items-center gap-2">
+          <h1 className="font-display font-semibold text-brand text-xl flex items-center gap-2">
             <Package size={20} /> Inventario
           </h1>
           <button
@@ -480,7 +480,7 @@ export default function InventarioView({ user, rate }) {
               )}
 
               {/* Product table */}
-              <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+              <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
                 <div className="overflow-x-auto"><table className="w-full text-sm min-w-[500px]">
                   <thead>
                     <tr className="bg-stone-50 text-stone-500 text-xs">
@@ -575,7 +575,7 @@ export default function InventarioView({ user, rate }) {
 
               {/* Supplier section — only when "Todos" and no kpiFilter — admin only (info financiera) */}
               {isAdmin && selectedCategory === "todos" && !kpiFilter && (
-                <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+                <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
                   <div className="px-4 py-3 border-b border-stone-100">
                     <h3 className="text-sm font-bold text-stone-700 flex items-center gap-2">
                       <Truck size={16} /> Compras por proveedor — ultimos 30 dias
@@ -798,7 +798,7 @@ export default function InventarioView({ user, rate }) {
 const MOVEMENT_TYPE_META = {
   sale:                 { label: "Venta",            color: "bg-blue-100 text-blue-700", sign: "-" },
   recipe_consumption:   { label: "Consumo receta",   color: "bg-purple-100 text-purple-700", sign: "-" },
-  event_consumption:    { label: "Consumo evento",   color: "bg-pink-100 text-pink-700", sign: "-" },
+  event_consumption:    { label: "Consumo evento",   color: "bg-sky-100 text-sky-700", sign: "-" },
   adjustment:           { label: "Ajuste",           color: "bg-stone-100 text-stone-700", sign: "±" },
   restock:              { label: "Restock",          color: "bg-green-100 text-green-700", sign: "+" },
   sale_reverse:         { label: "Venta anulada",    color: "bg-amber-100 text-amber-700", sign: "+" },
@@ -883,7 +883,7 @@ function HistorialView() {
       ) : filtered.length === 0 ? (
         <p className="text-sm text-stone-400 text-center py-8">Sin movimientos para este filtro.</p>
       ) : (
-        <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
+        <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm min-w-[600px]">
               <thead>
@@ -967,7 +967,7 @@ function UnitSizeCell({ product, onSaved }) {
           value={size}
           onChange={(e) => setSize(e.target.value)}
           placeholder="1.0"
-          className="w-16 border border-stone-300 rounded px-1.5 py-1 text-xs text-right"
+          className="w-16 border border-stone-300 rounded-lg px-1.5 py-1 text-xs text-right"
           autoFocus
         />
         <input
@@ -976,7 +976,7 @@ function UnitSizeCell({ product, onSaved }) {
           onChange={(e) => setLabel(e.target.value)}
           placeholder="kg / l / g"
           maxLength={6}
-          className="w-14 border border-stone-300 rounded px-1.5 py-1 text-xs"
+          className="w-14 border border-stone-300 rounded-lg px-1.5 py-1 text-xs"
         />
         <button onClick={save} disabled={saving}
           className="text-[10px] text-brand hover:underline disabled:opacity-50">

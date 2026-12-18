@@ -14,7 +14,7 @@ export default function PuntosView({ user, rate, saleClient }) {
       <div className="px-4 md:px-6 pt-4 pb-3">
         <div className="flex items-center gap-2 mb-1">
           <Star size={20} className="text-brand" />
-          <h1 className="text-lg font-bold text-brand">Puntos</h1>
+          <h1 className="font-display text-xl font-semibold text-brand">Puntos</h1>
         </div>
         <p className="text-xs text-stone-400">Loyalty cantina · $1 gastado = 10 pts · caducidad 6 meses</p>
       </div>

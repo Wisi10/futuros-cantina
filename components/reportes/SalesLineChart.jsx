@@ -54,7 +54,7 @@ export default function SalesLineChart({ data }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-4">
+    <div className="bg-white rounded-2xl border border-stone-100 p-4">
       <p className="text-xs text-stone-500 font-semibold uppercase tracking-wider mb-2">Ventas por dia</p>
       <div style={{ height: 220 }}>
         <Line data={chartData} options={options} />
