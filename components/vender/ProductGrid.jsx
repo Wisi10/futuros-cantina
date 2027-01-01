@@ -1,149 +1,79 @@
 "use client";
 import { useState, useMemo } from "react";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { formatBs, calcREFsec, ProductImage } from "@/lib/utils";
 import { effectiveThreshold } from "@/lib/stockHelpers";
 
+const TOP = "Más vendidos";
+const ALL = "Todo";
+const TOP_COUNT = 20;
+
 export default function ProductGrid({ products, cart, rate, onAdd, lowStockThreshold = 5, displayCurrency = "usd", popularity = {} }) {
-  const [view, setView] = useState("categories");
-  const [activeCategory, setActiveCategory] = useState(null);
+  const [activeCategory, setActiveCategory] = useState(TOP);
   const [search, setSearch] = useState("");
 
-  // Build categories from products — prefer first product with photo per category
-  const categoryData = {};
-  products.forEach((p) => {
-    const cat = p.category || "Otro";
-    if (!categoryData[cat]) {
-      categoryData[cat] = { count: 0, emoji: p.emoji || "🍽️", photo_url: p.photo_url || null };
-    }
-    if (!categoryData[cat].photo_url && p.photo_url) {
-      categoryData[cat].photo_url = p.photo_url;
-    }
-    categoryData[cat].count++;
-  });
-  const categories = Object.entries(categoryData).sort((a, b) => b[1].count - a[1].count);
+  const categories = useMemo(() => {
+    const count = {};
+    products.forEach((p) => { const c = p.category || "Otro"; count[c] = (count[c] || 0) + 1; });
+    return [TOP, ...Object.keys(count).sort((a, b) => count[b] - count[a]), ALL];
+  }, [products]);
 
-  // Cart lookup
   const cartMap = {};
-  cart.forEach((item) => {
-    cartMap[item.product.id] = item.qty;
-  });
+  cart.forEach((item) => { cartMap[item.product.id] = (cartMap[item.product.id] || 0) + item.qty; });
 
-  const handleCategoryTap = (cat) => {
-    setActiveCategory(cat);
-    setSearch("");
-    setView("products");
-  };
-
-  const handleShowAll = () => {
-    setActiveCategory(null);
-    setSearch("");
-    setView("products");
-  };
-
-  const handleBack = () => {
-    setView("categories");
-    setActiveCategory(null);
-    setSearch("");
-  };
-
-  // Search es GLOBAL: si hay texto, ignora la categoría activa y busca en
-  // todos los productos. Sin texto, filtra por activeCategory como antes.
+  // La búsqueda es global: con texto, ignora la categoría activa.
+  // Orden: más pedidos (últimos 30 días) primero, alfabético como desempate.
   const searchActive = search.trim().length > 0;
-  const filteredRaw = useMemo(() => {
-    if (searchActive) {
-      const q = search.toLowerCase();
-      return products.filter((p) => p.name.toLowerCase().includes(q));
-    }
-    return activeCategory
-      ? products.filter((p) => (p.category || "Otro") === activeCategory)
-      : products;
-  }, [products, searchActive, search, activeCategory]);
-
-  // Orden: más pedidos (últimos 30d) primero, alfabético como tiebreak.
-  // Productos sin ventas en la ventana caen al final.
   const filtered = useMemo(() => {
-    return [...filteredRaw].sort((a, b) => {
-      const aQty = popularity[a.id] || 0;
-      const bQty = popularity[b.id] || 0;
-      if (bQty !== aQty) return bQty - aQty;
-      return (a.name || "").localeCompare(b.name || "");
-    });
-  }, [filteredRaw, popularity]);
-
-  // ── Category Grid (fills entire available space) ──
-  if (view === "categories") {
-    return (
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <div className="flex-1 overflow-auto p-3">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {categories.map(([cat, data]) => (
-              <button
-                key={cat}
-                onClick={() => handleCategoryTap(cat)}
-                className="bg-white rounded-2xl border-2 border-[#e5e5e5] flex flex-col items-center justify-center gap-2 cursor-pointer transition-all hover:border-brand hover:shadow-md hover:-translate-y-0.5 active:scale-[0.97]"
-                style={{ padding: "26px 14px", minHeight: 180 }}
-              >
-                <ProductImage product={{ photo_url: data.photo_url, emoji: data.emoji }} size={72} className="rounded-lg" />
-                <span className="text-[14px] font-bold text-[#1a1a1a]">{cat}</span>
-                <span className="text-[10px] text-[#a3a3a3]">{data.count} productos</span>
-              </button>
-            ))}
-
-            {/* Ver todos */}
-            <button
-              onClick={handleShowAll}
-              className="bg-white rounded-2xl border-2 border-[#e5e5e5] flex flex-col items-center justify-center gap-2 cursor-pointer transition-all hover:border-brand hover:shadow-md hover:-translate-y-0.5 active:scale-[0.97]"
-              style={{ padding: "26px 14px", minHeight: 180 }}
-            >
-              <span className="text-[64px] leading-none">🔍</span>
-              <span className="text-[14px] font-bold text-[#1a1a1a]">Ver todos</span>
-              <span className="text-[10px] text-[#a3a3a3]">{products.length} productos</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // ── Product Grid — llena el espacio disponible. Dashboard colapsable abajo no compite. ──
-  const headerCat = activeCategory ? categoryData[activeCategory] : null;
+    const plain = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const sorted = [...products].sort((a, b) =>
+      (popularity[b.id] || 0) - (popularity[a.id] || 0) || (a.name || "").localeCompare(b.name || ""));
+    if (searchActive) return sorted.filter((p) => plain(p.name).includes(plain(search.trim())));
+    if (activeCategory === ALL) return sorted;
+    if (activeCategory === TOP) {
+      const top = sorted.filter((p) => popularity[p.id] > 0).slice(0, TOP_COUNT);
+      return top.length > 0 ? top : sorted; // sin datos de ventas: todo
+    }
+    return sorted.filter((p) => (p.category || "Otro") === activeCategory);
+  }, [products, popularity, searchActive, search, activeCategory]);
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
-      {/* Header with back button + search — tablet-friendly touch targets */}
-      <div className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2.5 md:py-3 border-b border-stone-200 bg-white shrink-0 flex-wrap md:flex-nowrap">
-        <button
-          onClick={handleBack}
-          className="flex items-center gap-1.5 text-sm font-semibold text-brand rounded-lg px-3 py-2 bg-brand-cream hover:bg-stone-200 transition-colors shrink-0 min-h-[40px]"
-        >
-          ← Categorías
-        </button>
-        <div className="flex items-center gap-1.5 text-sm text-stone-600 shrink-0">
-          {searchActive ? (
-            <><span>🔍</span><span className="font-bold text-sm">Resultados</span></>
-          ) : headerCat ? (
-            <><ProductImage product={{ photo_url: headerCat.photo_url, emoji: headerCat.emoji }} size={20} /><span className="font-bold text-sm">{activeCategory}</span></>
-          ) : (
-            <><span>🔍</span><span className="font-bold text-sm">Todos</span></>
-          )}
-          <span className="text-stone-400 text-xs">({filtered.length})</span>
-        </div>
-        <div className="flex-1 max-w-full md:max-w-xs ml-auto relative">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+    <div className="flex-1 flex flex-col min-w-0">
+      <div className="sticky top-0 z-10 bg-brand-cream-light px-3 md:px-4 pt-3 pb-2 space-y-2 border-b border-stone-200">
+        <div className="relative">
+          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={activeCategory ? "Buscar en todas las categorías..." : "Buscar..."}
-            className="w-full border border-stone-200 rounded-lg pl-9 pr-3 py-2 text-sm focus:border-brand focus:outline-none bg-white"
+            placeholder="Buscar producto"
+            className="w-full min-h-[44px] border border-stone-300 rounded-xl pl-10 pr-11 text-base focus:border-brand focus:outline-none bg-white"
           />
+          {search && (
+            <button onClick={() => setSearch("")} aria-label="Borrar búsqueda"
+              className="absolute right-0 top-0 w-11 h-11 flex items-center justify-center text-stone-500">
+              <X size={18} />
+            </button>
+          )}
+        </div>
+        <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-3 px-3 md:-mx-4 md:px-4">
+          {categories.map((cat) => {
+            const on = !searchActive && activeCategory === cat;
+            return (
+              <button key={cat} aria-pressed={on}
+                onClick={() => { setActiveCategory(cat); setSearch(""); }}
+                className={`shrink-0 min-h-[44px] px-4 rounded-full border text-sm font-semibold transition-colors ${
+                  on ? "bg-brand border-brand text-white" : "bg-white border-stone-200 text-stone-700"
+                }`}>
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Products grid — llena el alto disponible, scroll interno si rebosa */}
-      <div className="flex-1 overflow-auto p-3 md:p-4 min-h-0">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 md:gap-3">
+      <div className="p-3 md:p-4">
+        <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2.5 md:gap-3">
           {filtered.map((product) => {
             const stock = product.stock_quantity ?? 0;
             const alertThreshold = effectiveThreshold(product, lowStockThreshold);
@@ -168,9 +98,9 @@ export default function ProductGrid({ products, cart, rate, onAdd, lowStockThres
                   </div>
                 )}
 
-                <div className="mb-1"><ProductImage product={product} size={128} className="rounded-lg" /></div>
+                <div className="mb-1 w-full h-20 sm:h-28 flex items-center justify-center overflow-hidden"><ProductImage product={product} size="100%" className="rounded-lg !object-contain" /></div>
 
-                <p className="font-semibold text-[11px] text-stone-800 leading-tight mb-0.5 line-clamp-2 w-full text-center">
+                <p className="font-semibold text-[13px] text-stone-800 leading-tight mb-0.5 line-clamp-2 w-full text-center">
                   {product.name}
                 </p>
                 {searchActive && (
@@ -181,7 +111,7 @@ export default function ProductGrid({ products, cart, rate, onAdd, lowStockThres
 
                 {/* Precios side-by-side: principal ($ USD o REF según toggle) + Bs */}
                 <div className="flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5 w-full leading-none">
-                  <span className="text-[13px] font-bold text-brand">
+                  <span className="text-[15px] font-bold text-brand">
                     {displayCurrency === "ref"
                       ? `REF ${(calcREFsec(product.price_ref, rate) ?? 0).toFixed(2)}`
                       : `$${Number(product.price_ref).toFixed(2)}`}
@@ -196,16 +126,16 @@ export default function ProductGrid({ products, cart, rate, onAdd, lowStockThres
                 {/* Stock badge */}
                 <div className="mt-1">
                   {outOfStock ? (
-                    <span className="inline-block text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626]">
+                    <span className="inline-block text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626]">
                       Sin stock
                     </span>
                   ) : lowStock ? (
-                    <span className="inline-block text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef3c7] text-[#d97706]">
+                    <span className="inline-block text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef3c7] text-[#d97706]">
                       Quedan {stock}
                     </span>
                   ) : (
-                    <span className="inline-block text-[8px] font-medium px-1.5 py-0.5 rounded-full bg-[#dcfce7] text-[#16a34a]">
-                      stk {stock}
+                    <span className="inline-block text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-[#dcfce7] text-[#16a34a]">
+                      Hay {stock}
                     </span>
                   )}
                 </div>

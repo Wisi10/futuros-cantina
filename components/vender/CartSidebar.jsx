@@ -3,9 +3,10 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Minus, Plus, Trash2, ShoppingCart, Gift, X } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { formatBs, formatREFsec, ProductImage } from "@/lib/utils";
+import PayButtons from "@/components/vender/PayButtons";
 import ClientLink from "@/components/shared/ClientLink";
 
-function CartContent({ cart, rate, onUpdateQty, onRemove, onCheckout, saleClient, onAddRedemption, totalRef, subtotalRef, discountAmount, discountPct, discountName }) {
+function CartContent({ cart, rate, onUpdateQty, onRemove, payButtons, saleClient, onAddRedemption, totalRef, subtotalRef, discountAmount, discountPct, discountName }) {
   const hasTasa = !!rate;
   const [showRewards, setShowRewards] = useState(false);
   const [rewards, setRewards] = useState([]);
@@ -154,16 +155,13 @@ function CartContent({ cart, rate, onUpdateQty, onRemove, onCheckout, saleClient
             </div>
           )}
         </div>
-        <button onClick={onCheckout} disabled={cart.length === 0}
-          className="w-full py-3 rounded-xl bg-brand text-white font-bold text-sm disabled:opacity-30 hover:bg-brand-dark active:scale-[0.98] transition-all">
-          Cobrar →
-        </button>
+        {payButtons}
       </div>
     </>
   );
 }
 
-export default function CartSidebar({ cart, rate, onUpdateQty, onRemove, onCheckout, saleClient, onAddRedemption, subtotalRef: subtotalProp, discountAmount: discountAmountProp, discountPct: discountPctProp }) {
+export default function CartSidebar({ cart, rate, onUpdateQty, onRemove, onQuickPay, onOpenPayment, processing, userRole, saleClient, onAddRedemption, subtotalRef: subtotalProp, discountAmount: discountAmountProp, discountPct: discountPctProp }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const subtotalRef = subtotalProp != null
     ? subtotalProp
@@ -173,6 +171,12 @@ export default function CartSidebar({ cart, rate, onUpdateQty, onRemove, onCheck
   const totalRef = Math.max(0, subtotalRef - discountAmount);
   const discountName = saleClient?.discount?.name || null;
   const itemCount = cart.reduce((s, i) => s + i.qty, 0);
+
+  const payButtons = (left = null) => (
+    <PayButtons disabled={itemCount === 0} processing={processing} userRole={userRole} left={left}
+      onQuickPay={(m) => { setMobileOpen(false); onQuickPay(m); }}
+      onOpenPayment={(start) => { setMobileOpen(false); onOpenPayment(start); }} />
+  );
 
   // Body scroll lock when bottom sheet is open
   useEffect(() => {
@@ -194,21 +198,26 @@ export default function CartSidebar({ cart, rate, onUpdateQty, onRemove, onCheck
           {saleClient && <p className="text-[10px] text-gold mt-1 font-medium">👤 {saleClient.id ? <ClientLink clientId={saleClient.id} name={saleClient.name} className="text-gold hover:text-gold" /> : saleClient.name} · {(saleClient.points || 0).toLocaleString()} pts</p>}
         </div>
         <CartContent cart={cart} rate={rate} onUpdateQty={onUpdateQty} onRemove={onRemove}
-          onCheckout={onCheckout} saleClient={saleClient} onAddRedemption={onAddRedemption}
+          payButtons={payButtons()} saleClient={saleClient} onAddRedemption={onAddRedemption}
           totalRef={totalRef} subtotalRef={subtotalRef} discountAmount={discountAmount} discountPct={discountPct} discountName={discountName} />
       </div>
 
       {/* Mobile: FAB + bottom sheet */}
       <div className="md:hidden">
-        {/* Barra con el total, justo encima del menú */}
+        {/* Total y cobro, justo encima del menú */}
         {!mobileOpen && itemCount > 0 && (
-          <button onClick={() => setMobileOpen(true)}
-            className="fixed left-2 right-2 z-20 h-14 px-4 rounded-xl bg-brand text-white shadow-lg border border-white/20 flex items-center gap-3 active:scale-[0.98] transition-transform"
-            style={{ bottom: "calc(4.25rem + env(safe-area-inset-bottom))" }}>
-            <span className="min-w-[24px] h-6 px-1.5 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center">{itemCount}</span>
-            <span className="text-sm font-medium">Ver orden</span>
-            <span className="ml-auto text-lg font-bold">${totalRef.toFixed(2)}</span>
-          </button>
+          <div className="fixed left-0 right-0 z-20 bg-white border-t border-stone-200 px-3 pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]"
+            style={{ bottom: "calc(3.75rem + env(safe-area-inset-bottom))" }}>
+            <div className="flex items-baseline justify-between mb-1.5">
+              <span className="text-xs text-stone-500">{rate ? `${formatREFsec(totalRef, rate)} · ${formatBs(totalRef, rate.usd)}` : ""}</span>
+              <span className="font-display text-2xl font-semibold text-brand">${totalRef.toFixed(2)}</span>
+            </div>
+            {payButtons(
+              <button onClick={() => setMobileOpen(true)} className="min-h-[40px] text-sm font-semibold text-brand underline">
+                Ver orden ({itemCount})
+              </button>
+            )}
+          </div>
         )}
 
         {/* Bottom sheet overlay */}
@@ -228,7 +237,7 @@ export default function CartSidebar({ cart, rate, onUpdateQty, onRemove, onCheck
                 </button>
               </div>
               <CartContent cart={cart} rate={rate} onUpdateQty={onUpdateQty} onRemove={onRemove}
-                onCheckout={() => { setMobileOpen(false); onCheckout(); }}
+                payButtons={payButtons()}
                 saleClient={saleClient} onAddRedemption={onAddRedemption}
                 totalRef={totalRef} subtotalRef={subtotalRef} discountAmount={discountAmount} discountPct={discountPct} discountName={discountName} />
             </div>

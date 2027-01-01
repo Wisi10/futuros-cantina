@@ -10,6 +10,7 @@ import RateChip from "@/components/shared/RateChip";
 import ClientProfileModal from "@/components/clientes/ClientProfileModal";
 import { ClientProfileProvider, useClientProfile } from "@/lib/clientProfileContext";
 import ProductGrid from "@/components/vender/ProductGrid";
+import QuickSaleToast from "@/components/vender/QuickSaleToast";
 import CartSidebar from "@/components/vender/CartSidebar";
 import PaymentModal from "@/components/vender/PaymentModal";
 import SuccessScreen from "@/components/vender/SuccessScreen";
@@ -68,6 +69,8 @@ function POSPageInner() {
 
   // Vender state
   const [screen, setScreen] = useState("pos");
+  const [paymentStart, setPaymentStart] = useState(null); // null | credit | cortesia | split | zelle
+  const [quickSale, setQuickSale] = useState(null); // venta de un toque recién cobrada (para anular)
   const [products, setProducts] = useState([]);
   // Mapa { product_id: total_qty } últimos 30d. Vacío hasta que carga.
   const [popularity, setPopularity] = useState({});
@@ -375,8 +378,12 @@ function POSPageInner() {
   // Check void window (5 minutes)
   const canVoid = lastSaleRecord && lastSaleTime && (Date.now() - lastSaleTime < 5 * 60 * 1000);
 
+  // Lock síncrono: previene doble cobro por toques rápidos antes de que setProcessing(true) propague
+  const processingRef = useRef(false);
+
   // Cart operations
   const addToCart = (product) => {
+    if (processingRef.current) return; // hay un cobro en curso
     const stock = Number(product.stock_quantity ?? 0);
     if (stock <= 0) {
       alert("Sin stock disponible");
@@ -676,8 +683,53 @@ function POSPageInner() {
     setPendingPayment(null);
   };
 
-  // Lock sincrono: previene double-submit por click rapido antes de que setProcessing(true) propague
-  const processingRef = useRef(false);
+  // Abre la pantalla de cobro completa (opcionalmente ya en un método)
+  const canSell = () => {
+    if (killswitchSales.enabled) { alert("Ventas bloqueadas: " + (killswitchSales.message || "Cantina cerrada")); return false; }
+    if (!activeShift) { setShowOpenShift(true); return false; }
+    return true;
+  };
+  const openPayment = (start = null) => {
+    if (processingRef.current || !canSell()) return;
+    setQuickSale(null);
+    setPaymentStart(start);
+    setScreen("payment");
+  };
+
+  // Cobro de un toque: todo el monto en un método, sin impuestos, fecha de hoy
+  const quickPay = async (method) => {
+    if (processingRef.current || processing || voidingState || cart.length === 0 || !canSell()) return;
+    const amount = Math.round(totalRef * 100) / 100;
+    if (!(amount > 0)) { openPayment(); return; } // orden solo de canjes
+    processingRef.current = true;
+    setProcessing(true);
+    try {
+      await confirmSale({
+        quick: true,
+        payments: [{ method, amount_ref: amount, reference: null }],
+        legacy_method: method,
+      });
+    } finally {
+      processingRef.current = false;
+      setProcessing(false);
+    }
+  };
+
+  // Al terminar: la venta rápida sigue en Vender; la normal muestra el recibo
+  const showSaleDone = (saleData, saleId, total) => {
+    if (!saleData?.quick) { setQuickSale(null); setScreen("success"); return; }
+    setQuickSale({ id: saleId, total, method: saleData.legacy_method, cart, client: saleClient });
+    setSaleClient(null);
+  };
+
+  const undoQuickSale = async () => {
+    const { cart: soldCart, client } = quickSale;
+    if (!(await handleVoidSale({ quick: true }))) return;
+    setQuickSale(null);
+    // Devuelve la orden para corregirla, salvo que ya haya otra empezada
+    setCart((prev) => (prev.length > 0 ? prev : soldCart));
+    setSaleClient((prev) => prev || client);
+  };
 
   const executeConfirmedSale = async () => {
     if (!pendingPayment || processingRef.current || processing) return;
@@ -850,7 +902,7 @@ function POSPageInner() {
         });
         setLastSaleTime(Date.now());
         setCart([]);
-        setScreen("success");
+        showSaleDone(saleData, localId, finalTotalRef);
         refreshPending();
       } catch (err) {
         alert("Error guardando venta offline: " + err.message);
@@ -967,7 +1019,7 @@ function POSPageInner() {
         change,
       });
       setCart([]);
-      setScreen("success");
+      showSaleDone(saleData, result.sale.id, finalTotalRef);
       // Fire-and-forget: UI no espera, refresh en background. Crucial para
       // performance en internet lento de las cajeras.
       loadProducts().catch(() => {});
@@ -1029,6 +1081,7 @@ function POSPageInner() {
         creditClientName: clientName,
       });
       setCart([]);
+      setQuickSale(null);
       setScreen("success");
       // Fire-and-forget — UI no espera red
       loadProducts().catch(() => {});
@@ -1041,11 +1094,12 @@ function POSPageInner() {
   };
 
   // Void last sale
-  const handleVoidSale = async () => {
-    if (!lastSaleRecord || !canVoid) return;
-    if (voidingState) return; // double-click guard
-    const confirmed = window.confirm("Seguro que quieres anular esta venta? Se restaurara el stock.");
-    if (!confirmed) return;
+  // Devuelve true si la venta quedó anulada. quick: sin preguntar (venta de un toque)
+  const handleVoidSale = async ({ quick = false } = {}) => {
+    if (!lastSaleRecord || !canVoid) return false;
+    if (voidingState) return false; // double-click guard
+    if (!quick && !window.confirm("¿Seguro que quieres anular esta venta? Se restaurará el stock.")) return false;
+    let voided = false;
 
     setVoidingState(true);
     try {
@@ -1070,9 +1124,9 @@ function POSPageInner() {
           setLastSaleTime(null);
           setLastSale(null);
           setScreen("pos");
-          alert("Venta anulada correctamente.");
+          if (!quick) alert("Venta anulada correctamente.");
           setVoidingState(false);
-          return;
+          return true;
         }
         await runSync();
         if ((await getSale(saleId))?.status !== "synced") {
@@ -1171,18 +1225,21 @@ function POSPageInner() {
         });
       }
 
+      voided = true;
       setLastSaleRecord(null);
       setLastSaleTime(null);
       setLastSale(null);
+      if (!quick) setQuickSale(null); // la rápida la cierra undoQuickSale al devolver la orden
       setScreen("pos");
       await loadProducts();
       await loadTodayStats();
       await loadPendingCreditsCount();
-      alert("Venta anulada correctamente. Stock restaurado.");
+      if (!quick) alert("Venta anulada correctamente. Stock restaurado.");
     } catch (err) {
       alert("Error anulando venta: " + err.message);
     }
     setVoidingState(false);
+    return voided;
   };
 
   // Keyboard shortcuts: Enter to confirm, Escape to cancel
@@ -1214,7 +1271,7 @@ function POSPageInner() {
   const handleNewSale = () => {
     setLastSale(null);
     setScreen("pos");
-    setSaleClient(null);
+    if (cart.length === 0) setSaleClient(null); // no perder el cliente de una orden ya empezada
     setActiveTab("vender");
   };
 
@@ -1343,7 +1400,7 @@ function POSPageInner() {
         {activeTab === "vender" && (
           <div className="flex-1 flex min-h-0">
             {/* LEFT: dashboard FIJO arriba + productos con su propio scroll abajo */}
-            <div className="flex-1 flex flex-col min-h-0">
+            <div className="flex-1 flex flex-col min-w-0 min-h-0">
               {/* Live strip — sutil */}
               <div className="bg-stone-50 border-b border-stone-200 px-4 py-1.5 text-[11px] text-stone-500 flex items-center gap-3 flex-wrap shrink-0">
                 <span><span className="text-stone-400">Hoy:</span> <span className="font-semibold text-stone-700">{formatREF(todayStats.total)}</span></span>
@@ -1354,6 +1411,11 @@ function POSPageInner() {
                     <span className="text-stone-300">·</span>
                     <span><span className="text-stone-400">últ:</span> {todayStats.lastClient.name}</span>
                   </>
+                )}
+                {lastSale && !quickSale && (
+                  <button onClick={() => setScreen("success")} className="ml-auto min-h-[32px] px-2 font-semibold text-brand underline">
+                    Última venta: recibo o anular
+                  </button>
                 )}
               </div>
 
@@ -1366,7 +1428,7 @@ function POSPageInner() {
               )}
 
               {/* Productos: su propio scroll, no afecta al dashboard de arriba */}
-              <div className={`flex-1 min-h-0 overflow-y-auto ${cart.length > 0 ? "pb-16 md:pb-0" : ""}`}>
+              <div className={`flex-1 min-h-0 overflow-y-auto ${cart.length > 0 ? "pb-44 md:pb-0" : ""}`}>
                 {loading ? (
                   <div className="flex-1 flex items-center justify-center">
                     <p className="text-stone-400 text-sm animate-pulse">Cargando productos...</p>
@@ -1391,11 +1453,10 @@ function POSPageInner() {
               rate={rate}
               onUpdateQty={updateQty}
               onRemove={removeFromCart}
-              onCheckout={() => {
-                if (killswitchSales.enabled) { alert("Ventas bloqueadas: " + (killswitchSales.message || "Cantina cerrada")); return; }
-                if (!activeShift) { setShowOpenShift(true); return; }
-                setScreen("payment");
-              }}
+              onQuickPay={quickPay}
+              onOpenPayment={openPayment}
+              processing={processing}
+              userRole={user?.cantinaRole || "staff"}
               saleClient={saleClient}
               onAddRedemption={addRedemption}
               subtotalRef={subtotalRef}
@@ -1489,6 +1550,7 @@ function POSPageInner() {
           cart={cart}
           rate={rate}
           processing={processing}
+          start={paymentStart}
           saleClient={saleClient}
           userRole={user?.cantinaRole || "staff"}
           discountAmount={discountAmount}
@@ -1563,8 +1625,18 @@ function POSPageInner() {
           onNewSale={handleNewSale}
           canVoid={canVoid}
           saleTimestamp={lastSaleTime}
-          onVoidSale={handleVoidSale}
+          onVoidSale={() => handleVoidSale()}
           isOnline={isOnline}
+        />
+      )}
+
+      {quickSale && (
+        <QuickSaleToast
+          key={quickSale.id}
+          sale={quickSale}
+          undoing={!!voidingState}
+          onUndo={undoQuickSale}
+          onExpire={() => setQuickSale(null)}
         />
       )}
 

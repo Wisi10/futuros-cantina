@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { ArrowLeft, Loader2, Search, AlertCircle, User, Plus, Trash2, CheckCircle, Split, FileText, Receipt, Calendar } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { formatBs, formatREFsec, PAYMENT_METHODS, METHOD_LABELS, ProductImage } from "@/lib/utils";
@@ -25,7 +25,7 @@ function minDateRetroactive() {
 // Por encima, casi seguro escribieron bolívares en vez de dólares.
 const MAX_OVERPAY = 100;
 
-export default function PaymentModal({ cart, rate, processing, saleClient, userRole, discountAmount = 0, discountPct = 0, onAssociateClient, onConfirm, onConfirmCredit, onBack }) {
+export default function PaymentModal({ cart, rate, processing, start = null, saleClient, userRole, discountAmount = 0, discountPct = 0, onAssociateClient, onConfirm, onConfirmCredit, onBack }) {
   const TODAY = todayLocal();
   const [saleDate, setSaleDate] = useState(TODAY);
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -65,15 +65,15 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
   const totalRef = round2(baseRef + ivaAmount + igtfAmount);
 
   // Mode: mixed (default) | credit | cortesia
-  const [mode, setMode] = useState("mixed");
+  const [mode, setMode] = useState(start === "credit" || start === "cortesia" ? start : "mixed");
 
   // Mixed payments state
   const [payments, setPayments] = useState([]); // {tmpId, method, amount_ref, reference}
-  const [pendingMethod, setPendingMethod] = useState(null); // selected method waiting for amount input
-  const [pendingAmount, setPendingAmount] = useState("");
+  const [pendingMethod, setPendingMethod] = useState(start === "zelle" ? "zelle" : null); // selected method waiting for amount input
+  const [pendingAmount, setPendingAmount] = useState(start === "zelle" ? totalRef.toFixed(2) : "");
   const [pendingRef, setPendingRef] = useState("");
   // null = aún no escogió; "full" = pagar todo en un método; "split" = dividir entre varios
-  const [paymentChoice, setPaymentChoice] = useState(null);
+  const [paymentChoice, setPaymentChoice] = useState(start === "split" ? "split" : start === "zelle" ? "full" : null);
 
   // Overpay handling
   const [overpayAction, setOverpayAction] = useState(null); // 'change' | 'credit'
@@ -305,7 +305,9 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
 
   // Si el staff elimina todos los pagos y no quedan pendientes, devolver la
   // opción de re-elegir Total / Dividir para no atrapar al usuario en split.
+  const firstRun = useRef(true);
   useEffect(() => {
+    if (firstRun.current) { firstRun.current = false; return; } // respeta con qué se abrió
     if (payments.length === 0 && !pendingMethod) setPaymentChoice(null);
   }, [payments.length, pendingMethod]);
 
