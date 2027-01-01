@@ -1,5 +1,5 @@
 // Versionado: bumpear cada deploy para invalidar cache viejo.
-const CACHE_VERSION = 'v6-online';
+const CACHE_VERSION = 'v7-caja';
 const CACHE_NAME = `futuros-cantina-${CACHE_VERSION}`;
 const SHELL = ['/', '/pos'];
 

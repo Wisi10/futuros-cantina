@@ -200,16 +200,14 @@ export default function CartSidebar({ cart, rate, onUpdateQty, onRemove, onCheck
 
       {/* Mobile: FAB + bottom sheet */}
       <div className="md:hidden">
-        {/* FAB */}
-        {!mobileOpen && (
+        {/* Barra con el total, justo encima del menú */}
+        {!mobileOpen && itemCount > 0 && (
           <button onClick={() => setMobileOpen(true)}
-            className="fixed bottom-20 right-4 z-20 w-14 h-14 rounded-full bg-brand text-white shadow-lg flex items-center justify-center active:scale-95 transition-transform">
-            <ShoppingCart size={22} />
-            {itemCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gold text-white text-[10px] font-bold flex items-center justify-center">
-                {itemCount}
-              </span>
-            )}
+            className="fixed left-2 right-2 z-20 h-14 px-4 rounded-xl bg-brand text-white shadow-lg border border-white/20 flex items-center gap-3 active:scale-[0.98] transition-transform"
+            style={{ bottom: "calc(4.25rem + env(safe-area-inset-bottom))" }}>
+            <span className="min-w-[24px] h-6 px-1.5 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center">{itemCount}</span>
+            <span className="text-sm font-medium">Ver orden</span>
+            <span className="ml-auto text-lg font-bold">${totalRef.toFixed(2)}</span>
           </button>
         )}
 

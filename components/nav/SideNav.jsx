@@ -25,7 +25,7 @@ const PRIORITY_IDS = ["vender", "inventario", "turnos", "caja"];
 // Helper: jerarquia staff < gerente < owner
 const roleLevel = (r) => r === "owner" ? 2 : (r === "gerente" || r === "admin") ? 1 : 0;
 
-export default function SideNav({ activeTab, onTabChange, userRole }) {
+export default function SideNav({ activeTab, onTabChange, userRole, lowStockCount = 0 }) {
   const lvl = roleLevel(userRole);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -68,7 +68,14 @@ export default function SideNav({ activeTab, onTabChange, userRole }) {
                 active ? "bg-white/20 text-white" : "text-white/50 hover:bg-white/10 hover:text-white/80"
               }`}
             >
-              <Icon size={20} />
+              <span className="relative">
+                <Icon size={20} />
+                {tab.id === "inventario" && lowStockCount > 0 && (
+                  <span title={`${lowStockCount} con stock bajo`} className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-stone-900 text-[10px] font-bold flex items-center justify-center">
+                    {lowStockCount}
+                  </span>
+                )}
+              </span>
               <span className="text-[9px] font-medium leading-none">{tab.label}</span>
             </button>
           );
@@ -90,7 +97,14 @@ export default function SideNav({ activeTab, onTabChange, userRole }) {
                   active ? "text-white bg-white/10" : "text-white/40"
                 }`}
               >
-                <Icon size={22} />
+                <span className="relative">
+                  <Icon size={22} />
+                  {tab.id === "inventario" && lowStockCount > 0 && (
+                    <span title={`${lowStockCount} con stock bajo`} className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-stone-900 text-[10px] font-bold flex items-center justify-center">
+                      {lowStockCount}
+                    </span>
+                  )}
+                </span>
                 <span className="text-[9px] font-medium leading-none mt-1 truncate w-full text-center">{tab.label}</span>
               </button>
             );
@@ -143,7 +157,14 @@ export default function SideNav({ activeTab, onTabChange, userRole }) {
                       active ? "bg-white/20 text-white" : "text-white/60 hover:bg-white/10 hover:text-white"
                     }`}
                   >
-                    <Icon size={22} />
+                    <span className="relative">
+                      <Icon size={22} />
+                      {tab.id === "inventario" && lowStockCount > 0 && (
+                        <span title={`${lowStockCount} con stock bajo`} className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-stone-900 text-[10px] font-bold flex items-center justify-center">
+                          {lowStockCount}
+                        </span>
+                      )}
+                    </span>
                     <span className="text-[10px] font-medium leading-none">{tab.label}</span>
                   </button>
                 );

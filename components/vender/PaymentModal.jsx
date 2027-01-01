@@ -21,12 +21,18 @@ function minDateRetroactive() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export default function PaymentModal({ cart, rate, processing, saleClient, userRole, onAssociateClient, onConfirm, onConfirmCredit, onBack }) {
+// Máximo que un pago puede pasar del restante (vuelto de un billete grande).
+// Por encima, casi seguro escribieron bolívares en vez de dólares.
+const MAX_OVERPAY = 100;
+
+export default function PaymentModal({ cart, rate, processing, saleClient, userRole, discountAmount = 0, discountPct = 0, onAssociateClient, onConfirm, onConfirmCredit, onBack }) {
   const TODAY = todayLocal();
   const [saleDate, setSaleDate] = useState(TODAY);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const isRetroactive = saleDate !== TODAY;
   const subtotalRef = round2(cart.reduce((sum, item) => sum + Number(item.product.price_ref) * item.qty, 0));
+  const discount = round2(discountAmount);
+  const baseRef = round2(subtotalRef - discount); // lo que se cobra antes de impuestos
   const hasTasa = !!rate;
 
   // IVA / IGTF toggles. Rates from app_settings (admin-editable en Config).
@@ -54,9 +60,9 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
   // Si Factura se apaga, IGTF también (IGTF aplica solo en venta con factura).
   useEffect(() => { if (!hasFactura && hasIgtf) setHasIgtf(false); }, [hasFactura, hasIgtf]);
 
-  const ivaAmount = hasFactura ? round2(subtotalRef * ivaRate / 100) : 0;
-  const igtfAmount = hasIgtf && hasFactura ? round2((subtotalRef + ivaAmount) * igtfRate / 100) : 0;
-  const totalRef = round2(subtotalRef + ivaAmount + igtfAmount);
+  const ivaAmount = hasFactura ? round2(baseRef * ivaRate / 100) : 0;
+  const igtfAmount = hasIgtf && hasFactura ? round2((baseRef + ivaAmount) * igtfRate / 100) : 0;
+  const totalRef = round2(baseRef + ivaAmount + igtfAmount);
 
   // Mode: mixed (default) | credit | cortesia
   const [mode, setMode] = useState("mixed");
@@ -215,6 +221,11 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
         name: profile?.full_name || c.full_name || "Cliente",
         cedula: profile?.cedula || c.cedula || null,
         points: Number(profile?.loyalty_points || 0),
+        discount: profile?.cantina_discount_id ? {
+          id: profile.cantina_discount_id,
+          name: profile.cantina_discount_name,
+          pct: Number(profile.cantina_discount_pct || 0),
+        } : null,
       });
     } catch {
       onAssociateClient({ id: c.id, name: c.full_name || "Cliente", cedula: c.cedula || null, points: 0 });
@@ -245,7 +256,11 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
   const commitAddPayment = () => {
     const amt = round2(Number(pendingAmount));
     if (!Number.isFinite(amt) || amt <= 0) {
-      alert("Monto invalido");
+      alert("Monto inválido");
+      return;
+    }
+    if (amt > Math.max(remaining, 0) + MAX_OVERPAY) {
+      alert(`$${amt.toFixed(2)} es mucho más de lo que falta ($${Math.max(remaining, 0).toFixed(2)}). El monto va en dólares, no en bolívares.`);
       return;
     }
     const methodObj = MIXED_METHODS.find((m) => m.id === pendingMethod);
@@ -270,16 +285,16 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
   };
 
   const switchToCredit = () => {
-    setMode("credit");
+    setMode("credit"); setHasFactura(false);
     setPayments([]); cancelAddPayment(); setOverpayAction(null); setPaymentChoice(null);
   };
 
   const switchToCortesia = () => {
     if (!saleClient?.id) {
-      alert("Asocia un cliente antes de dar cortesia.");
+      alert("Asocia un cliente antes de dar cortesía.");
       return;
     }
-    setMode("cortesia");
+    setMode("cortesia"); setHasFactura(false);
     setPayments([]); cancelAddPayment(); setOverpayAction(null); setPaymentChoice(null);
   };
 
@@ -441,7 +456,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                 <p className="text-sm font-bold text-stone-800 truncate">
                   {saleClient.id ? <ClientLink clientId={saleClient.id} name={saleClient.name} /> : saleClient.name}
                 </p>
-                <p className="text-[11px] text-stone-500">{saleClient.cedula ? `CI: ${saleClient.cedula}` : "Sin cedula"}</p>
+                <p className="text-[11px] text-stone-500">{saleClient.cedula ? `CI: ${saleClient.cedula}` : "Sin cédula"}</p>
                 <p className="text-xs text-gold font-medium mt-0.5">{Number(saleClient.points || 0).toLocaleString()} pts</p>
               </div>
               <div className="flex flex-col gap-1 shrink-0">
@@ -460,7 +475,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
                 <input type="text" value={loyaltySearch}
                   onChange={(e) => setLoyaltySearch(e.target.value)}
-                  placeholder="Buscar por nombre o cedula..."
+                  placeholder="Buscar por nombre o cédula..."
                   className="w-full border border-stone-300 rounded-lg pl-9 pr-9 py-2 text-sm focus:border-brand focus:outline-none"
                   autoFocus />
                 {loyaltySearching && <Loader2 size={14} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-stone-400" />}
@@ -501,12 +516,20 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
             ))}
           </div>
           <div className="border-t border-stone-100 pt-2 space-y-1">
+            {(hasFactura || discount > 0) && (
+              <div className="flex justify-between items-baseline text-sm">
+                <span className="text-stone-500">Subtotal</span>
+                <span className="text-stone-700">${subtotalRef.toFixed(2)}</span>
+              </div>
+            )}
+            {discount > 0 && (
+              <div className="flex justify-between items-baseline text-sm text-green-700">
+                <span>Descuento -{discountPct}%</span>
+                <span>-${discount.toFixed(2)}</span>
+              </div>
+            )}
             {hasFactura && (
               <>
-                <div className="flex justify-between items-baseline text-sm">
-                  <span className="text-stone-500">Subtotal</span>
-                  <span className="text-stone-700">${subtotalRef.toFixed(2)}</span>
-                </div>
                 <div className="flex justify-between items-baseline text-sm">
                   <span className="text-stone-500">IVA ({ivaRate}%)</span>
                   <span className="text-stone-700">${ivaAmount.toFixed(2)}</span>
@@ -668,7 +691,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                     <button onClick={cancelAddPayment} className="text-xs text-stone-500 hover:text-stone-700">Cancelar</button>
                   </div>
                   <div>
-                    <label className="text-[10px] uppercase tracking-wider text-stone-500 font-medium block mb-1">Monto REF</label>
+                    <label className="text-[10px] uppercase tracking-wider text-stone-500 font-medium block mb-1">Monto en dólares ($)</label>
                     <input
                       type="number"
                       step="0.01"
@@ -678,6 +701,9 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                       onChange={(e) => setPendingAmount(e.target.value)}
                       className="w-full border border-stone-300 rounded-lg px-3 py-2 text-base font-medium focus:border-brand focus:outline-none"
                     />
+                    {hasTasa && Number(pendingAmount) > 0 && (
+                      <p className="text-xs text-stone-500 mt-1">Equivale a {formatBs(pendingAmount, rate.usd)}</p>
+                    )}
                   </div>
                   {(m?.needsRef || m?.acceptsRef) && (
                     <div>
@@ -781,7 +807,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
               Vas a regalar ${totalRef.toFixed(2)} a {(saleClient.name || "").trim().replace(/\s+/g, " ")}.
             </p>
             <p className="text-xs text-stone-500 mt-1">
-              No entra dinero a la caja. La venta queda registrada como cortesia. No se otorgan puntos.
+              No entra dinero a la caja. La venta queda registrada como cortesía. No se otorgan puntos.
             </p>
           </div>
         )}
@@ -826,7 +852,7 @@ export default function PaymentModal({ cart, rate, processing, saleClient, userR
                         setClientSearch("");
                         setClients([]);
                         if (!saleClient?.id && onAssociateClient && c?.id) {
-                          onAssociateClient({ id: c.id, name: c.full_name, cedula: c.cedula || null, points: Number(c.loyalty_points || 0) });
+                          attachLoyaltyClient(c);
                         }
                       }}
                         className="w-full text-left px-3 py-2.5 hover:bg-stone-50 border-b border-stone-100 last:border-0 flex items-center justify-between">

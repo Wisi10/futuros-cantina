@@ -180,15 +180,15 @@ export default function ProductGrid({ products, cart, rate, onAdd, lowStockThres
                 )}
 
                 {/* Precios side-by-side: principal ($ USD o REF según toggle) + Bs */}
-                <div className="flex items-baseline justify-center gap-1.5 w-full leading-none">
+                <div className="flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5 w-full leading-none">
                   <span className="text-[13px] font-bold text-brand">
                     {displayCurrency === "ref"
                       ? `REF ${(calcREFsec(product.price_ref, rate) ?? 0).toFixed(2)}`
                       : `$${Number(product.price_ref).toFixed(2)}`}
                   </span>
                   {rate && (
-                    <span className="text-[10px] text-stone-500 font-medium">
-                      · {formatBs(product.price_ref, rate.usd)}
+                    <span className="text-[10px] text-stone-500 font-medium whitespace-nowrap">
+                      {formatBs(product.price_ref, rate.usd)}
                     </span>
                   )}
                 </div>
@@ -216,7 +216,7 @@ export default function ProductGrid({ products, cart, rate, onAdd, lowStockThres
 
         {filtered.length === 0 && (
           <div className="text-center py-12 text-stone-400 text-sm">
-            {search.trim() ? `Sin resultados para "${search}"` : "No hay productos en esta categoria"}
+            {search.trim() ? `Sin resultados para "${search}"` : "No hay productos en esta categoría"}
           </div>
         )}
       </div>

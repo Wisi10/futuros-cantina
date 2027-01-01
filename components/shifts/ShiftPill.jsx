@@ -10,7 +10,7 @@ export default function ShiftPill({ shift, onClick }) {
     <button
       onClick={onClick}
       title={isOpen ? `Turno abierto desde ${openTime}` : "Sin turno abierto"}
-      className="flex items-center gap-1.5 px-2 py-1 rounded-full border transition-colors hover:bg-stone-50"
+      className="flex items-center gap-1.5 px-2 sm:px-2.5 min-h-[40px] whitespace-nowrap rounded-full border transition-colors hover:bg-stone-50"
       style={{ borderColor: "rgba(0,0,0,0.08)" }}
     >
       <span

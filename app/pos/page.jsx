@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, CreditCard, User } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { calcBs, ProductImage } from "@/lib/utils";
+import { calcBs, formatREF, isManagerOrAbove, ProductImage } from "@/lib/utils";
 import { convertUnit } from "@/lib/unitConversion";
 import SideNav from "@/components/nav/SideNav";
 import RateChip from "@/components/shared/RateChip";
@@ -26,7 +26,6 @@ import OpenShiftModal from "@/components/shifts/OpenShiftModal";
 import CloseShiftModal from "@/components/shifts/CloseShiftModal";
 import ShiftsView from "@/components/shifts/ShiftsView";
 import ClientesView from "@/components/clientes/ClientesView";
-import StockAlertToast from "@/components/vender/StockAlertToast";
 import DashboardView from "@/components/dashboard/DashboardView";
 import GlobalClientSearch from "@/components/shared/GlobalClientSearch";
 import WhatsNewModal from "@/components/shared/WhatsNewModal";
@@ -73,7 +72,6 @@ function POSPageInner() {
   // Mapa { product_id: total_qty } últimos 30d. Vacío hasta que carga.
   const [popularity, setPopularity] = useState({});
   const [lowStockThreshold, setLowStockThreshold] = useState(5);
-  const [showStockToast, setShowStockToast] = useState(false);
   const [cart, setCart] = useState(() => {
     if (typeof window !== "undefined") {
       try {
@@ -372,26 +370,7 @@ function POSPageInner() {
     refreshLiveSettings();
   }, [user, activeTab, refreshLiveSettings]);
 
-  // Show low-stock toast at most once per day (sessionStorage flag)
-  useEffect(() => {
-    if (!user || !products.length) return;
-    if (typeof window === "undefined") return;
-    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Caracas" });
-    const flag = `low_stock_dismissed_${today}`;
-    if (sessionStorage.getItem(flag)) return;
-    const lowItems = products.filter((p) => p.is_cantina && p.active && isLowStock(p, lowStockThreshold));
-    if (lowItems.length > 0) setShowStockToast(true);
-  }, [user, products, lowStockThreshold]);
-
   const lowStockItems = products.filter((p) => p.is_cantina && p.active && isLowStock(p, lowStockThreshold));
-
-  const dismissStockToast = () => {
-    setShowStockToast(false);
-    if (typeof window !== "undefined") {
-      const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Caracas" });
-      sessionStorage.setItem(`low_stock_dismissed_${today}`, "1");
-    }
-  };
 
   // Check void window (5 minutes)
   const canVoid = lastSaleRecord && lastSaleTime && (Date.now() - lastSaleTime < 5 * 60 * 1000);
@@ -453,7 +432,7 @@ function POSPageInner() {
   // Totals (con descuento cantina si el cliente lo tiene)
   const subtotalRef = cart.reduce((sum, item) => sum + Number(item.product.price_ref) * item.qty, 0);
   const discountPct = Number(saleClient?.discount?.pct || 0);
-  const discountAmount = subtotalRef > 0 && discountPct > 0 ? subtotalRef * (discountPct / 100) : 0;
+  const discountAmount = subtotalRef > 0 && discountPct > 0 ? Math.round(subtotalRef * discountPct) / 100 : 0;
   const totalRef = Math.max(0, subtotalRef - discountAmount);
   const totalBs = calcBs(totalRef, rate?.usd);
 
@@ -742,14 +721,14 @@ function POSPageInner() {
       : totalRef;
     const finalTotalBs = rate?.usd ? finalTotalRef * rate.usd : null;
 
-    // Defense in depth: cortesia is admin-only and requires saleClient
+    // Defense in depth: cortesia is manager+ (igual que el botón) and requires saleClient
     if (isCortesiaSale) {
-      if (user?.cantinaRole !== "admin") {
-        alert("Solo admin puede dar cortesias.");
+      if (!isManagerOrAbove(user?.cantinaRole)) {
+        alert("Solo gerente u owner puede dar cortesías.");
         return;
       }
       if (!saleClient?.id) {
-        alert("Asocia un cliente antes de dar cortesia.");
+        alert("Asocia un cliente antes de dar cortesía.");
         return;
       }
     }
@@ -811,6 +790,9 @@ function POSPageInner() {
           items,
           total_ref: finalTotalRef,
           total_bs: finalTotalBs,
+          subtotal_ref: subtotalRef,
+          discount_amount_ref: discountAmount,
+          cantina_discount_id: saleClient?.discount?.id || null,
           payment_method: legacyMethod,
           reference: firstRef,
           payment_status: "paid",
@@ -1238,6 +1220,11 @@ function POSPageInner() {
 
   if (!user) return null;
 
+  // La materia prima no se vende: se maneja desde Inventario
+  const sellableProducts = products.filter((p) => p.category !== "Materia Prima");
+  const saleTax = pendingPayment?.saleData?.tax;
+  const confirmTax = Number(saleTax?.iva_amount_ref || 0) + Number(saleTax?.igtf_amount_ref || 0);
+
   // effectiveUser: owner puede previsualizar como otro rol via Admin > Ver como
   const effectiveUser = impersonatedRole
     ? { ...user, cantinaRole: impersonatedRole, _impersonated: true }
@@ -1249,7 +1236,7 @@ function POSPageInner() {
 
   return (
     <div className="h-screen flex flex-col lg:flex-row bg-brand-cream-light overflow-hidden">
-      <SideNav activeTab={activeTab} onTabChange={setActiveTab} userRole={effectiveUser.cantinaRole || "staff"} />
+      <SideNav activeTab={activeTab} onTabChange={setActiveTab} userRole={effectiveUser.cantinaRole || "staff"} lowStockCount={lowStockItems.length} />
 
       <div className="flex-1 flex flex-col min-w-0 min-h-0 pb-16 lg:pb-0">
         {/* Banner offline + sync queue status */}
@@ -1298,7 +1285,7 @@ function POSPageInner() {
           <div className="flex items-center gap-2 md:gap-3">
             <RateChip rate={rate} user={user} onRateUpdated={loadRate} />
             <button onClick={() => setShowClientModal(true)}
-              className="flex items-center gap-1 px-2 md:px-3 py-1.5 md:py-1 rounded-lg text-xs text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors">
+              className="flex items-center justify-center gap-1 px-2 md:px-3 min-w-[40px] min-h-[40px] rounded-lg text-xs text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors">
               <User size={14} /> <span className="hidden sm:inline">Cliente</span>
             </button>
             <button
@@ -1306,8 +1293,8 @@ function POSPageInner() {
                 setClientesInitialSubTab("deudores");
                 setActiveTab("clientes");
               }}
-              className="hidden md:flex items-center gap-1 px-3 py-1 rounded-lg text-xs text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors relative">
-              <CreditCard size={14} /> Créditos
+              className="hidden md:flex items-center gap-1 px-3 min-h-[40px] rounded-lg text-xs text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors relative">
+              <CreditCard size={14} /> <span className="hidden lg:inline">Créditos</span>
               {pendingCreditsCount > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                   {pendingCreditsCount}
@@ -1322,14 +1309,14 @@ function POSPageInner() {
             <div className="hidden sm:flex items-center bg-stone-100 rounded-full p-0.5 text-[11px] font-bold">
               <button
                 onClick={() => setDisplayCurrency("usd")}
-                className={`px-2.5 py-1 rounded-full transition-colors ${
+                className={`px-3 min-h-[36px] rounded-full transition-colors ${
                   displayCurrency === "usd" ? "bg-brand text-white shadow" : "text-stone-500 hover:text-stone-700"
                 }`}
-                title="Mostrar precios en dólares"
+                title="Mostrar precios en dólares" aria-label="Precios en dólares"
               >$</button>
               <button
                 onClick={() => setDisplayCurrency("ref")}
-                className={`px-2.5 py-1 rounded-full transition-colors ${
+                className={`px-3 min-h-[36px] rounded-full transition-colors ${
                   displayCurrency === "ref" ? "bg-brand text-white shadow" : "text-stone-500 hover:text-stone-700"
                 }`}
                 title="Mostrar precios en REF"
@@ -1344,9 +1331,9 @@ function POSPageInner() {
                 setShowCloseShift(true);
               }}
             />
-            <span className="hidden md:inline text-xs text-stone-400">{user.name}</span>
+            <span className="hidden lg:inline text-xs text-stone-400">{user.name}</span>
             <button onClick={handleLogout}
-              className="p-2 rounded-lg hover:bg-stone-100 text-stone-400 hover:text-stone-600 transition-colors">
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-stone-100 text-stone-400 hover:text-stone-600 transition-colors">
               <LogOut size={18} />
             </button>
           </div>
@@ -1359,13 +1346,13 @@ function POSPageInner() {
             <div className="flex-1 flex flex-col min-h-0">
               {/* Live strip — sutil */}
               <div className="bg-stone-50 border-b border-stone-200 px-4 py-1.5 text-[11px] text-stone-500 flex items-center gap-3 flex-wrap shrink-0">
-                <span><span className="text-stone-400">Hoy:</span> <span className="font-semibold text-stone-700">REF {todayStats.total.toFixed(2)}</span></span>
+                <span><span className="text-stone-400">Hoy:</span> <span className="font-semibold text-stone-700">{formatREF(todayStats.total)}</span></span>
                 <span className="text-stone-300">·</span>
                 <span>{todayStats.count} venta{todayStats.count === 1 ? "" : "s"}</span>
                 {todayStats.lastClient && (
                   <>
                     <span className="text-stone-300">·</span>
-                    <span><span className="text-stone-400">ult:</span> {todayStats.lastClient.name}</span>
+                    <span><span className="text-stone-400">últ:</span> {todayStats.lastClient.name}</span>
                   </>
                 )}
               </div>
@@ -1379,14 +1366,14 @@ function POSPageInner() {
               )}
 
               {/* Productos: su propio scroll, no afecta al dashboard de arriba */}
-              <div className="flex-1 min-h-0 overflow-y-auto">
+              <div className={`flex-1 min-h-0 overflow-y-auto ${cart.length > 0 ? "pb-16 md:pb-0" : ""}`}>
                 {loading ? (
                   <div className="flex-1 flex items-center justify-center">
                     <p className="text-stone-400 text-sm animate-pulse">Cargando productos...</p>
                   </div>
                 ) : (
                   <ProductGrid
-                    products={products}
+                    products={sellableProducts}
                     cart={cart}
                     rate={rate}
                     onAdd={addToCart}
@@ -1504,18 +1491,12 @@ function POSPageInner() {
           processing={processing}
           saleClient={saleClient}
           userRole={user?.cantinaRole || "staff"}
+          discountAmount={discountAmount}
+          discountPct={discountPct}
           onAssociateClient={(client) => setSaleClient(client)}
           onConfirm={handlePaymentConfirm}
           onConfirmCredit={handleCreditConfirm}
           onBack={() => setScreen("pos")}
-        />
-      )}
-
-      {showStockToast && lowStockItems.length > 0 && (
-        <StockAlertToast
-          items={lowStockItems}
-          onDismiss={dismissStockToast}
-          onNavigate={() => setActiveTab("inventario")}
         />
       )}
 
@@ -1524,22 +1505,34 @@ function POSPageInner() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full">
             <h3 className="font-display text-xl font-semibold text-stone-800 mb-2">
-              {pendingPayment.type === "credit" ? "Confirmar credito?" : "Confirmar venta?"}
+              {pendingPayment.type === "credit" ? "¿Confirmar crédito?" : pendingPayment.saleData?.legacy_method === "cortesia" ? "¿Confirmar cortesía?" : "¿Confirmar venta?"}
             </h3>
             <div className="bg-stone-50 rounded-xl p-3 mb-4 space-y-1">
               {cart.map((item) => (
                 <div key={item.product.id} className="flex items-center justify-between text-sm gap-2">
                   <span className="text-stone-600 flex items-center gap-1.5"><ProductImage product={item.product} size={20} /> {item.qty}x {item.product.name}</span>
-                  <span className="font-medium">REF {(Number(item.product.price_ref) * item.qty).toFixed(2)}</span>
+                  <span className="font-medium">{formatREF(Number(item.product.price_ref) * item.qty)}</span>
                 </div>
               ))}
+              {discountAmount > 0 && (
+                <div className="flex justify-between text-sm text-green-700">
+                  <span>Descuento -{discountPct}%</span>
+                  <span>-{formatREF(discountAmount)}</span>
+                </div>
+              )}
+              {confirmTax > 0 && (
+                <div className="flex justify-between text-sm text-stone-600">
+                  <span>Impuestos</span>
+                  <span>{formatREF(confirmTax)}</span>
+                </div>
+              )}
               <div className="border-t border-stone-200 pt-1 mt-1 flex justify-between">
                 <span className="font-bold text-stone-700">Total</span>
-                <span className="font-bold text-brand">REF {totalRef.toFixed(2)}</span>
+                <span className="font-bold text-brand">{formatREF(totalRef + confirmTax)}</span>
               </div>
             </div>
             <p className="text-xs text-stone-500 mb-4">
-              Esta accion registrara la venta y descontara el stock. Podras anularla durante los proximos 5 minutos.
+              Esta acción registrará la venta y descontará el stock. Podrás anularla durante los próximos 5 minutos.
             </p>
             <div className="flex gap-2">
               <button

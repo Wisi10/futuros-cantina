@@ -19,16 +19,16 @@ export default function RateChip({ rate, user, onRateUpdated }) {
     chipContent = (
       <span className="flex items-center gap-1.5">
         <AlertTriangle size={14} />
-        <span><span className="font-bold">REF {rate.eur.toFixed(2)}</span> · <span className="font-bold">USD {rate.usd.toFixed(2)}</span> <span className="opacity-70">(anterior)</span></span>
+        <span className="grid sm:block text-[11px] sm:text-xs leading-tight"><span className="font-bold">REF {rate.eur.toFixed(2)}</span><span className="hidden sm:inline"> · </span><span className="font-bold">USD {rate.usd.toFixed(2)}</span> <span className="hidden sm:inline opacity-70">(anterior)</span></span>
       </span>
     );
   } else {
     chipContent = (
-      <span className="flex items-center gap-1.5">
+      <span className="grid sm:flex items-center sm:gap-1.5 text-[11px] sm:text-xs leading-tight">
         <span className="font-bold">REF {rate.eur.toFixed(2)}</span>
-        <span className="text-stone-400">·</span>
+        <span className="hidden sm:inline text-stone-400">·</span>
         <span className="font-bold">USD {rate.usd.toFixed(2)}</span>
-        {isAdmin && <RefreshCw size={12} className="opacity-60" />}
+        {isAdmin && <RefreshCw size={12} className="hidden sm:block opacity-60" />}
       </span>
     );
   }
@@ -39,7 +39,7 @@ export default function RateChip({ rate, user, onRateUpdated }) {
       ? "bg-amber-50 border-amber-200 text-amber-700"
       : "bg-green-50 border-green-200 text-green-700";
 
-  const baseClass = `${colorClass} border px-3 py-2 rounded-lg text-xs min-h-[40px] inline-flex items-center`;
+  const baseClass = `${colorClass} border px-2 sm:px-3 py-1 whitespace-nowrap rounded-lg text-xs min-h-[40px] inline-flex items-center`;
 
   if (isAdmin) {
     return (

@@ -81,7 +81,7 @@ export default function GlobalClientSearch() {
       {!expanded && (
         <button
           onClick={() => { setExpanded(true); setTimeout(() => inputRef.current?.focus(), 50); }}
-          className="md:hidden p-2 rounded-lg hover:bg-stone-100 text-stone-500"
+          className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-stone-100 text-stone-500"
           title="Buscar cliente"
         >
           <Search size={16} />
@@ -89,7 +89,7 @@ export default function GlobalClientSearch() {
       )}
 
       {/* Desktop: always visible. Mobile: visible when expanded */}
-      <div className={`${expanded ? "fixed inset-x-3 top-16 z-40" : "hidden"} md:relative md:inset-auto md:top-auto md:block md:w-56`}>
+      <div className={`${expanded ? "fixed inset-x-3 top-16 z-40" : "hidden"} lg:relative lg:inset-auto lg:top-auto lg:block lg:w-56`}>
         <div className="relative">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
           <input
@@ -133,7 +133,7 @@ export default function GlobalClientSearch() {
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-semibold text-stone-800 truncate">{fullName}</p>
                       <p className="text-[10px] text-stone-400 truncate">
-                        {c.phone ? formatVePhone(c.phone) : (c.cedula ? `cedula ${c.cedula}` : "—")}
+                        {c.phone ? formatVePhone(c.phone) : (c.cedula ? `cédula ${c.cedula}` : "—")}
                       </p>
                     </div>
                   </button>
