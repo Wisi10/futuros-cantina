@@ -1,23 +1,40 @@
 // Versionado: bumpear cada deploy para invalidar cache viejo.
-const CACHE_VERSION = 'v5-offline';
+const CACHE_VERSION = 'v6-online';
 const CACHE_NAME = `futuros-cantina-${CACHE_VERSION}`;
-const SHELL = ['/'];
+const SHELL = ['/', '/pos'];
+
+// Guarda las páginas y los JS/CSS que usan, para que la versión nueva abra
+// completa aunque el internet falle justo después de actualizar.
+async function precache() {
+  const cache = await caches.open(CACHE_NAME);
+  const assets = new Set();
+  for (const page of SHELL) {
+    const res = await fetch(page, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`${page}: HTTP ${res.status}`);
+    await cache.put(page, res.clone());
+    for (const m of (await res.text()).matchAll(/\/_next\/static\/[^"'\\\s)]+\.(?:js|css)/g)) assets.add(m[0]);
+  }
+  await cache.addAll([...assets]);
+}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)));
+  event.waitUntil(precache());
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k.startsWith('futuros-cantina-') && k !== CACHE_NAME)
-          .map((k) => caches.delete(k))
-      )
-    ).then(() => clients.claim())
-  );
+  event.waitUntil((async () => {
+    const old = (await caches.keys()).filter((k) => k.startsWith('futuros-cantina-') && k !== CACHE_NAME);
+    await Promise.all(old.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    // Solo al salir de v5: esa versión se creía sin internet y no subía las
+    // ventas. Recargar la app abierta la actualiza sin que el staff haga nada
+    // (el carrito, la sesión y la cola de ventas sobreviven a la recarga).
+    if (old.includes('futuros-cantina-v5-offline')) {
+      const windows = await self.clients.matchAll({ type: 'window' });
+      windows.forEach((c) => c.navigate(c.url).catch(() => {}));
+    }
+  })());
 });
 
 // Estrategia: stale-while-revalidate para assets estáticos (JS, CSS, fuentes,

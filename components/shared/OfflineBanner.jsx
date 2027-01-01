@@ -1,22 +1,19 @@
 "use client";
 import { WifiOff, RefreshCw, CheckCircle2, AlertTriangle, Loader2 } from "lucide-react";
 
-// Banner naranja arriba del POS cuando offline o hay cola pendiente.
-// Estados:
-//   - online + 0 pending → no muestra nada
-//   - offline + N pending → banner naranja "Sin conexión · N en cola"
-//   - online + N pending → banner azul "Sincronizando N venta(s)..."
-//   - online + 0 failed → no muestra nada (todo OK silencio)
-//   - failed > 0 → banner rojo "N ventas no sincronizaron"
-export default function OfflineBanner({ isOnline, pendingCount, syncingCount = 0, failedCount = 0, onRetry }) {
-  if (isOnline && pendingCount === 0 && failedCount === 0) return null;
-
+// Banner arriba del POS. Estados, del más al menos urgente:
+//   - failed > 0 → rojo "N ventas no subieron" + Reintentar
+//   - offline → naranja "Sin conexión · N en cola"
+//   - online + N pending → azul "Subiendo N ventas..."
+//   - stock insuficiente al subir ventas → amarillo, se puede cerrar
+//   - todo OK → no muestra nada
+export default function OfflineBanner({ isOnline, pendingCount, failedCount = 0, onRetry, stockWarnings = [], onDismissWarnings }) {
   if (failedCount > 0) {
     return (
       <div className="bg-red-600 text-white px-4 py-2 flex items-center justify-between gap-2 text-xs font-medium shrink-0">
         <div className="flex items-center gap-2">
           <AlertTriangle size={14} />
-          <span>{failedCount} venta{failedCount === 1 ? "" : "s"} con error de sync — revisar con admin</span>
+          <span>{failedCount} venta{failedCount === 1 ? "" : "s"} no {failedCount === 1 ? "subió" : "subieron"}. No borres los datos del navegador y avisa al encargado</span>
         </div>
         {onRetry && (
           <button onClick={onRetry} className="bg-white/20 hover:bg-white/30 px-2 py-0.5 rounded text-[11px] font-bold">
@@ -40,12 +37,25 @@ export default function OfflineBanner({ isOnline, pendingCount, syncingCount = 0
     );
   }
 
-  // Online con pendientes → sincronizando
+  if (pendingCount === 0) {
+    if (stockWarnings.length === 0) return null;
+    return (
+      <div className="bg-amber-100 text-amber-900 border-b border-amber-300 px-4 py-2 flex items-center justify-between gap-2 text-xs font-medium shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <AlertTriangle size={14} className="shrink-0" />
+          <span>Se vendió más de lo que había en inventario. Revisa el stock de: {stockWarnings.join(", ")}</span>
+        </div>
+        <button onClick={onDismissWarnings} className="font-bold underline shrink-0 min-h-[32px] px-2">Listo</button>
+      </div>
+    );
+  }
+
+  // Online con pendientes → subiendo
   return (
     <div className="bg-blue-600 text-white px-4 py-2 flex items-center gap-2 text-xs font-medium shrink-0">
       <Loader2 size={14} className="animate-spin" />
       <span>
-        Sincronizando <b>{pendingCount}</b> venta{pendingCount === 1 ? "" : "s"}...
+        Subiendo <b>{pendingCount}</b> venta{pendingCount === 1 ? "" : "s"}...
       </span>
     </div>
   );

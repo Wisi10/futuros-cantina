@@ -33,7 +33,7 @@ import WhatsNewModal from "@/components/shared/WhatsNewModal";
 import { LATEST as LATEST_WHATS_NEW } from "@/lib/whatsNew";
 import OfflineBanner, { ConnectionBadge } from "@/components/shared/OfflineBanner";
 import { useConnectionStatus } from "@/lib/useConnectionStatus";
-import { enqueueSale, generateLocalSaleId } from "@/lib/offlineQueue";
+import { enqueueSale, generateLocalSaleId, getSale, voidUnsyncedSale } from "@/lib/offlineQueue";
 import { runSync } from "@/lib/syncWorker";
 import { loadLowStockThreshold, isLowStock } from "@/lib/stockHelpers";
 
@@ -90,8 +90,9 @@ function POSPageInner() {
   const [todayStats, setTodayStats] = useState({ total: 0, count: 0 });
 
   // Offline status + sync queue
-  const { isOnline, pendingCount, refreshPending } = useConnectionStatus();
-  const lastSyncOnlineRef = useRef(true);
+  const { isOnline, pendingCount, failedCount, refreshPending } = useConnectionStatus();
+  // Productos cuyo stock no alcanzó al subir ventas de la cola
+  const [syncWarnings, setSyncWarnings] = useState([]);
 
   // Void sale state
   const [lastSaleRecord, setLastSaleRecord] = useState(null); // full DB record for void
@@ -315,21 +316,31 @@ function POSPageInner() {
     loadRate();
   }, [loadRate]);
 
-  // Auto-sync: cuando volvemos a online y hay pendientes, procesar la cola
+  const syncQueue = useCallback(async (options) => {
+    const result = await runSync(options);
+    await refreshPending();
+    if (result.warnings.length > 0) {
+      setSyncWarnings((prev) => [...new Set([...prev, ...result.warnings])]);
+    }
+    if (result.succeeded > 0) {
+      loadProducts().catch(() => {});
+      loadTodayStats().catch(() => {});
+    }
+  }, [refreshPending, loadProducts, loadTodayStats]);
+
+  // Al abrir la app: dar otra oportunidad a las ventas marcadas con error
   useEffect(() => {
-    if (isOnline && pendingCount > 0) {
-      runSync().then(() => {
-        refreshPending();
-        loadProducts().catch(() => {});
-        loadTodayStats().catch(() => {});
-      });
-    }
-    // Si pasamos de offline a online, también triggear sync proactivo
-    if (isOnline && !lastSyncOnlineRef.current) {
-      runSync().then(() => refreshPending());
-    }
-    lastSyncOnlineRef.current = isOnline;
-  }, [isOnline, pendingCount, refreshPending]);
+    if (user) syncQueue({ includeExhausted: true });
+  }, [user, syncQueue]);
+
+  // Mientras haya internet y ventas en cola, subirlas ya y reintentar cada 20s
+  const hasPending = pendingCount > 0;
+  useEffect(() => {
+    if (!user || !isOnline || !hasPending) return;
+    syncQueue();
+    const id = setInterval(syncQueue, 20 * 1000);
+    return () => clearInterval(id);
+  }, [user, isOnline, hasPending, syncQueue]);
 
   useEffect(() => {
     if (!user) return;
@@ -782,7 +793,7 @@ function POSPageInner() {
           notes: "Vuelto al cliente",
         });
       }
-      // Stock decrements para sync. Recetas se omiten en offline (el sync no las decrementa tampoco; admin ve faltante después).
+      // Solo para la UI optimista. El descuento real (con recetas) lo calcula el sync.
       const productDecrements = items
         .filter((it) => {
           const prod = products.find((p) => p.id === it.product_id);
@@ -792,10 +803,11 @@ function POSPageInner() {
 
       try {
         await enqueueSale({
+          v: 2,
           sale_date: saleDate,
+          shift_id: activeShift?.id || null,
           ...(retroNote && { notes: retroNote }),
           local_id: localId,
-          sale_date: getLocalDate(),
           items,
           total_ref: finalTotalRef,
           total_bs: finalTotalBs,
@@ -807,9 +819,9 @@ function POSPageInner() {
           exchange_rate_bs: rate?.usd || null,
           has_factura: hasFactura,
           iva_amount_ref: ivaAmountRef,
+          igtf_amount_ref: igtfAmountRef,
           created_by: user?.name || "Cantina",
           payments_rows: paymentRows,
-          product_decrements: productDecrements,
         });
 
         // Optimistic UI: decrementar stock local + actualizar UI
@@ -818,10 +830,10 @@ function POSPageInner() {
           if (!dec) return p;
           return { ...p, stock_quantity: Math.max(0, Number(p.stock_quantity || 0) - dec.qty) };
         }));
-        setTodayStats((prev) => ({
+        if (!isRetroactive) setTodayStats((prev) => ({
           total: (prev.total || 0) + finalTotalRef,
           count: (prev.count || 0) + 1,
-          lastClient: saleClient?.name || prev.lastClient,
+          lastClient: saleClient?.name ? { name: saleClient.name, at: new Date().toISOString() } : prev.lastClient,
         }));
 
         setLastSale({
@@ -1057,6 +1069,34 @@ function POSPageInner() {
     try {
       const saleId = lastSaleRecord.id;
       const items = lastSaleRecord.items || [];
+      const voidReason = `Anulada por ${user?.name || "Staff"} dentro de ventana de 5min`;
+
+      // Venta guardada sin conexión: si aún no empezó a subir, se anula en la
+      // cola. Si ya subió, sigue abajo por la vía normal.
+      if (lastSaleRecord.isOffline) {
+        if (await voidUnsyncedSale(saleId, voidReason)) {
+          setProducts((prev) => prev.map((p) => {
+            const it = items.find((i) => i.product_id === p.id);
+            return it && !p.has_recipe ? { ...p, stock_quantity: Number(p.stock_quantity || 0) + it.qty } : p;
+          }));
+          if (lastSaleRecord.sale_date === getLocalDate()) setTodayStats((prev) => ({
+            ...prev,
+            total: Math.max(0, (prev.total || 0) - Number(lastSaleRecord.total_ref || 0)),
+            count: Math.max(0, (prev.count || 0) - 1),
+          }));
+          setLastSaleRecord(null);
+          setLastSaleTime(null);
+          setLastSale(null);
+          setScreen("pos");
+          alert("Venta anulada correctamente.");
+          setVoidingState(false);
+          return;
+        }
+        await runSync();
+        if ((await getSale(saleId))?.status !== "synced") {
+          throw new Error("la venta se está subiendo. Intenta de nuevo en unos segundos.");
+        }
+      }
 
       // 1a. For non-recipe items: restore product stock directly
       // 1b. For recipe items: restore ingredient stock from stock_movements with type=recipe_consumption
@@ -1112,7 +1152,7 @@ function POSPageInner() {
       // la venta sigue activa para el sistema → abortamos para no dejar data inconsistente.
       const { error: voidErr } = await supabase.from("cantina_sales").update({
         voided_at: new Date().toISOString(),
-        voided_reason: `Anulada por ${user?.name || "Staff"} dentro de ventana de 5min`,
+        voided_reason: voidReason,
       }).eq("id", saleId);
       if (voidErr) {
         console.error("[VOID] marca de anulada falló:", voidErr);
@@ -1216,7 +1256,10 @@ function POSPageInner() {
         <OfflineBanner
           isOnline={isOnline}
           pendingCount={pendingCount}
-          onRetry={() => runSync().then(() => refreshPending())}
+          failedCount={failedCount}
+          onRetry={() => syncQueue({ includeExhausted: true })}
+          stockWarnings={syncWarnings}
+          onDismissWarnings={() => setSyncWarnings([])}
         />
 
         {/* Killswitch ventas activado por owner */}
@@ -1272,7 +1315,7 @@ function POSPageInner() {
               )}
             </button>
             <GlobalClientSearch />
-            <ConnectionBadge isOnline={isOnline} pendingCount={pendingCount} />
+            <ConnectionBadge isOnline={isOnline} pendingCount={pendingCount} failedCount={failedCount} />
           </div>
           <div className="flex items-center gap-2 md:gap-3">
             {/* Toggle moneda principal: $ ↔ REF (afecta precios mostrados en POS) */}
@@ -1294,7 +1337,12 @@ function POSPageInner() {
             </div>
             <ShiftPill
               shift={activeShift}
-              onClick={() => activeShift ? setShowCloseShift(true) : setShowOpenShift(true)}
+              onClick={async () => {
+                if (!activeShift) { setShowOpenShift(true); return; }
+                // El cuadre lee las ventas de la base: subir primero lo pendiente
+                if (isOnline && pendingCount > 0) await syncQueue();
+                setShowCloseShift(true);
+              }}
             />
             <span className="hidden md:inline text-xs text-stone-400">{user.name}</span>
             <button onClick={handleLogout}
